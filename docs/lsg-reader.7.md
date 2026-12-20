@@ -2,116 +2,142 @@ LSG-READER(7)                  Miscellaneous                  LSG-READER(7)
 
 # NAME
 
-reader - paste a novel, select lines, link them to the story
+reader - write or paste a story, select lines, link them, change them later
 
 # SYNOPSIS
 
-    Chapters tab    paste or open a markdown novel -> chapters
-    Reader tab      read a chapter, select a line, say what it is
-    Timeline tab    every link is an event; ✕ deletes the current one
+    Text      the chapter you are writing; linked lines are marked in it
+    Graph     the story so far, at the current event
+    Details   what the selection already is; change it here
+    Events    every link is an event, in the order the lines appear
 
-# CHAPTERS
+Four tiles, one screen. Drag a divider to resize (arrow keys too, double-click to
+reset), or use the corner button of a tile to maximise it. Sizes are remembered.
 
-Paste a whole novel (or open a `.md` / `.txt` file) in the **Chapters** tab. It is
-split at headings and shown as a preview whose titles you can edit before adding:
+# FIRST RUN
+
+A new visitor gets a blank chapter, ready to type into. Nothing has to be set up:
+the kinds of things (character, location, item, organization) already exist. The
+Details tile says what to do, and offers **Open the sample story** if you would
+rather look around a finished one. A story you start is kept in this browser until
+a server is connected.
+
+# WRITING
+
+The chapter is a plain text editor. Type, cut, paste: there is no separate edit mode.
+Above it, the chapter strip: click to open a chapter, **＋** for a new one, **Import…**
+to paste a whole novel, a title box to rename, ← → to move, **Delete** (two clicks; it
+says how many links go with it).
+
+Links follow your edits. Type inside a linked line and the link grows with it; select
+a whole linked line and type over it and the link follows the new words; cut off one
+end and the link keeps what is left (`reanchor`). If an edit removes more than that,
+the link is left as it was: it is still in the Events list.
+
+## Import
+
+Paste a novel (or open a `.md` / `.txt` file). It is split at headings and shown as
+a preview whose titles you can edit before adding:
 
     # Title  ## Title  ### Title        markdown headings
     Chapter 3: The Inn                  a line that starts with
     Prologue / Epilogue / Interlude     chapter, prologue, epilogue, interlude
 
-Text before the first heading becomes its own chapter. With no headings at all, the
-whole paste is one chapter. Line endings are normalised to `\n`, so a selection's
-position never depends on the platform that wrote the file.
+Text before the first heading becomes its own chapter. With no headings, the whole
+paste is one chapter. Line endings are normalised to `\n`.
 
-Each chapter can be renamed, edited, moved up or down, read, or deleted (two clicks;
-the button says how many events go with it). Moving or deleting renumbers the events
-and aliases that point at chapters, with the same pure functions the server uses
-(`moveChapter`, `removeChapter`; see lsg-api(7)).
+# THE DETAILS TILE
 
-# LINKING A LINE
+It always shows the thing you last touched:
 
-In the **Reader** tab, select any words with the mouse (or finger, or keyboard).
-A panel opens under the text saying `will be event 2.3`: events in a chapter run in
-the order their lines appear in the text, so a new one is slotted in where the line
-is and the ones after it shift by one (`slotFor`, `shiftFrom`). Then say what the
-line is:
+    select new words      "Looks like" suggestions, then the kinds to choose from
+    caret in a linked line  that line's card
+    click a node          that entity's card
+    nothing               how to start; find an entity; visibility; look of kinds
 
-    Character  Location  Item  Organization     one button per type (add a type,
-                                                and it gets a button)
+## Suggestions (guess, then confirm)
+
+Selecting words offers ready-made links; one click makes one, and the card for it
+opens so you can fix what the guess got wrong. Guessing is plain English heuristics
+(`guess`), deliberately cautious, and never saves anything by itself:
+
+    Tom → Mira, hostile      a tone verb (shouted at, hugged...) between two names
+    Tom is unconscious       a status word (died, woke, fainted...) and who it is about
+    Event with Tom, Mira     the names, and the place after "in the ..."
+    Tom is a new character   a capitalised name the story has not seen
+
+Names and aliases the story already knows are recognised first.
+
+## A linked line's card
+
+Everything attached to the line, editable in place: what happens, who and what is in
+it (add or remove), and what it says: places, relationships (tone and label) and status
+changes. Nothing needs "delete and redo".
+
+## An entity's card
+
+Name, kind, disposable, fields (and adding a field to the kind), aliases with their
+from/to positions, where it is now, its status, whether it is always on the graph or
+only when the story touches it, and every line it is in. The look of its kind is under
+**advanced**. Delete is two clicks and refused while lines still use it.
+
+## A new kind from where you are reading
+
+In the composer, **+ New type** sits among the kinds: a name, what to base it on, a
+look. It is created and chosen at once. See lsg-style(5).
+
+# LINKING A LINE BY HAND
+
+Select any words. The composer says `will be event 2.3`: events in a chapter run in the
+order their lines appear in the text, so a new one is slotted in where the line is and
+the ones after it shift by one (`slotFor`, `shiftFrom`). There is no manual ordering.
+
+    Character  Location  Item  Organization     one button per type
     Event          what happens, who is in it, where
     Relationship   from -> to, friendly / neutral / hostile, optional label
     Status         something changes state (alive -> dead)
 
-Every choice makes **one host event** for the line (kind `custom`, with the selected
-text as its `quote`). Anything derived from it is carried in the host's `emits`
-(a relation, a status, "inside", "located at"), exactly as lsg-events(5) describes.
-Nothing else is stored: no offsets.
+Every choice makes **one host event** for the line (kind `custom`, the selected text
+as its `quote`). Anything derived is carried in the host's `emits` (a relation, a
+status, "inside", "located at"), as lsg-events(5) describes. No offsets are stored.
 
-## Picking entities
-
-Type a name: existing entities that match the name **or any alias** are listed, and
-so is `Create “name” as <type>`. Entities may share a name (two "Kitchen"s); each is
-listed with its hint, see lsg-identity(7), and you pick by id.
-
-- *found in the text*: names and aliases that appear in the selected line (and in
-  the event text you type) are offered as one-click `+ Name` suggestions.
-- **disposable**, on a new entity: it appears in the event but is never kept on the
-  graph (a crowd, "the subjects").
-- **appeared / mentioned**: shown only for an entity not yet seen before this line.
-  It sets how the automatic first-seen event reads.
-- **At / Inside**: a character or item is *at* a place (`located`); a place is
-  *inside* a bigger place (`parent`). A place can be created right there.
-- **another name for this**: on an existing entity, adds the selected words as an
-  alias that applies from this event on.
+Picking entities: type a name; existing entities matching the name or any alias are
+listed, with `Create "name" as <type>`. Entities may share a name; pick by id, see
+lsg-identity(7). **disposable** entities appear in the event but never on the graph.
+**appeared / mentioned** sets how the automatic first-seen event reads. A character or
+item is *at* a place, a place is *inside* a bigger one.
 
 # MARKS
 
-Every linked line is marked in the text. Strong yellow: the current event. Purple:
-in the current focus (event or chapter). Underline only: linked elsewhere in the
-chapter. Clicking a mark moves the cursor to its event.
-
-Events remember their line by its words. If you edit the chapter, the mark follows
-the words. If the same words occur earlier in the chapter, the quote is grown to the
-left, word by word, until its first occurrence is the line you chose (`quoteAt`).
-
-# EDITING AFTERWARDS
-
-**Info tab.** Click a node, or type in "Find an entity" (disposable ones are listed too),
-then **Edit**:
-
-    Name, Type, disposable     disposable entities leave the graph at once
-    Fields                     the ones its type defines (age, gender...); "Add field"
-                               adds one to the type, for every entity of that type
-    Names (aliases)            text, from, to: positions like 1.8; empty "to" = from
-                               then on; an invalid position snaps back
-    Delete entity              two clicks; refused while events still use it, and the
-                               message says how many (delete or change those first)
-
-**Timeline tab.** The current event has ✎ (edit its text in place; Enter or click away
-to finish) and ✕ (delete it, two clicks). Deleting an event leaves a gap in the
-numbering, which is harmless; a later link fills in around it.
-
-Saves are debounced while you type and sent in order. Deleting something cancels its
-pending save, so a late edit can never bring a deleted thing back.
+Strong yellow: the line the caret is in. Purple: in the current focus. Underline only:
+linked elsewhere in the chapter. Events remember their line by its words; if the same
+words occur earlier in the chapter, the quote is grown to the left until its first
+occurrence is the line you chose (`quoteAt`).
 
 # STORAGE
 
-With a server, each link is one `POST /api/batch` (the new entities, the event, the
-alias, and any shifted events together), and chapters use `/api/chapters`. Saves go
-out in order. Without a server, edits are kept in this browser (`localStorage`) and
-the header shows **Reset demo data** to go back to the sample. If browser storage is
-unavailable, the app still works; it just does not remember.
+With a server, each link is one `POST /api/batch`, chapters use `/api/chapters`, and
+saves go out in order. Deleting something cancels its pending save, so a late edit
+can never bring a deleted thing back. Without a server, the story is kept in this
+browser (`localStorage`); the header shows **Kept in this browser** and **Start over**
+(two clicks) to begin on a blank page. If browser storage is unavailable the app still
+works; it just does not remember.
 
 # FILES
 
+    packages/core/src/anchor.js     reanchor, lineAt: links follow edits
+    packages/core/src/guess.js      guess: suggestions from selected words
+    packages/core/src/line.js       withEntity, withEmit...: edit one line (pure)
     packages/core/src/novel.js      splitNovel
     packages/core/src/slot.js       slotFor, shiftFrom
     packages/core/src/quote.js      quoteAt, mentionedIn
     packages/core/src/compose.js    addLink: story + draft -> story + put
     packages/core/src/edit.js       addField, setAttr, setDisposable (pure)
-    client/src/components/          Chapters, Reader, Prose, Composer, compose/*,
-                                    EntityEditor, PosInput
+    client/src/layout/              layout tree, Split, Tiles (generic)
+    client/src/components/          Write, HighlightArea, ChapterStrip, Import,
+                                    Composer, compose/*, inspector/*, Timeline
+    e2e/                            browser checks (see e2e/README.md)
 
 # SEE ALSO
 
-lsg-events(5), lsg-identity(7), lsg-api(7)
+lsg-events(5), lsg-identity(7), lsg-api(7), lsg-style(5)

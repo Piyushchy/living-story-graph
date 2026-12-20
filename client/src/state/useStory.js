@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { prepare, positions, stepEvent, stepChapter, fold, focusEvents, focusIds, buildGraph, setVis, listVis, foldAway, labels, addLink, moveChapter, removeChapter, eventsUsing, addField, newId, addType, typeUsers, reanchor } from '@core';
-import { loadStory, fetchStory, chaptersOf, keepStory, forgetStory, sampleStory, hasSaved } from '../data/story.js';
+import { loadStory, fetchStory, chaptersOf, keepStory, forgetStory, sampleStory, blankStory, hasSaved } from '../data/story.js';
 import { api, later, cancel, serial } from '../data/api.js';
 import { cssKey } from '../style/varsCss.js';
 import { rid } from '../lib/rid.js';
@@ -61,7 +61,8 @@ export function useStory() {
     if (syncRef.current !== 'offline') return;
     later('keep', () => { keepStory(next); setSaved(true); }, 250);
   };
-  const resetDemo = () => { forgetStory(); setSaved(false); setStory(sampleStory()); setCursor([1, 1]); setExpanded(new Set()); };
+  // start again from a blank page, or from the finished sample story (offline: forget what this browser kept)
+  const startOver = (sample = false) => { cancel('keep'); forgetStory(); setSaved(false); setStory(sample ? sampleStory() : blankStory()); setCursor([1, 1]); setExpanded(new Set()); };
 
   // write to the server, if there is one (in order)
   const save = (method, path, body) => serial(async () => {
@@ -220,5 +221,5 @@ export function useStory() {
     return null;
   };
 
-  return { story, chapters, sync, saved, resetDemo, events, cursor, mode, setMode, step, go, expand, collapse, collapseAll, openCount: expanded.size, pin, setVar, addChapters, editChapter, moveChap, removeChap, link, unlink, editEntity, deleteEntity, putAlias, newAlias, removeAlias, editEvent, addTypeField, newType, removeType, putEvent, makeEntity, entityFor, ...view };
+  return { story, chapters, sync, saved, startOver, events, cursor, mode, setMode, step, go, expand, collapse, collapseAll, openCount: expanded.size, pin, setVar, addChapters, editChapter, moveChap, removeChap, link, unlink, editEntity, deleteEntity, putAlias, newAlias, removeAlias, editEvent, addTypeField, newType, removeType, putEvent, makeEntity, entityFor, ...view };
 }

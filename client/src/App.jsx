@@ -7,6 +7,7 @@ import { LAYOUT } from './layout/layout.js';
 import GraphCanvas from './components/GraphCanvas.jsx';
 import Controls from './components/Controls.jsx';
 import Timeline from './components/Timeline.jsx';
+import Sure from './components/Sure.jsx';
 import Write from './components/Write.jsx';
 import Inspector from './components/inspector/Inspector.jsx';
 
@@ -69,9 +70,9 @@ export default function App() {
         <h1>Living Story Graph</h1>
         <Controls mode={s.mode} setMode={s.setMode} step={s.step} cursor={s.cursor} />
         <span className={`sync ${s.sync}`} data-testid="sync" title="Where changes to visibility and style are saved">
-          {{ server: '● Saved to server', error: '⚠ Save failed', offline: '○ Offline demo' }[s.sync]}
+          {{ server: '● Saved to server', error: '⚠ Save failed', offline: '○ Kept in this browser' }[s.sync]}
         </span>
-        {s.sync === 'offline' && s.saved && <button className="reset" onClick={s.resetDemo} title="Forget the edits kept in this browser and go back to the sample story">Reset demo data</button>}
+        {s.sync === 'offline' && s.saved && <Sure className="reset" ask="Erase this story?" onYes={() => s.startOver(false)} title="Forget the story kept in this browser and begin on a blank page">Start over</Sure>}
       </header>
       <div className="workspace"><Tiles layout={LAYOUT} panes={panes} /></div>
     </div>
