@@ -10,8 +10,9 @@ const isColor = (v) => /^#[0-9a-f]{6}$/i.test(v ?? '');
 
 // Edit or add CSS variables for one node type (optionally for one state).
 // The rule written is `.t-<type>[.is-<state>]{--key:value}`, so it cannot touch anything else.
-export default function StyleEditor({ types, setVar, newType, removeType }) {
-  const [type, setType] = useState('character');
+// `only`: edit just that one type (used inside an entity's card); otherwise pick any type or make a new one.
+export default function StyleEditor({ types, setVar, newType, removeType, only }) {
+  const [type, setType] = useState(only ?? 'character');
   const [scope, setScope] = useState('');
   const [key, setKey] = useState('');
   const [val, setVal] = useState('');
@@ -35,11 +36,13 @@ export default function StyleEditor({ types, setVar, newType, removeType }) {
 
   return (
     <div>
-      <div className="form"><TypeForm types={types} onCreate={create} /></div>
+      {!only && <div className="form"><TypeForm types={types} onCreate={create} /></div>}
       <div className="form">
-        <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Type">
-          {Object.keys(types).filter((t) => types[t].vars).map((t) => <option key={t}>{t}</option>)}
-        </select>
+        {!only && (
+          <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Type">
+            {Object.keys(types).filter((t) => types[t].vars).map((t) => <option key={t}>{t}</option>)}
+          </select>
+        )}
         <select value={scope} onChange={(e) => setScope(e.target.value)} aria-label="State">
           {SCOPES.map((s) => <option key={s} value={s}>{s ? `state: ${s}` : 'base'}</option>)}
         </select>

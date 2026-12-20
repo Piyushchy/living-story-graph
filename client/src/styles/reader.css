@@ -65,3 +65,23 @@ button.danger { background: #7a2631; border-color: #c4485a; color: #fff; }
 .cssfile { margin-top: 12px; }
 .cssfile pre { background: #17171c; border-radius: 6px; padding: 8px; font-size: 12px; overflow: auto; white-space: pre-wrap; }
 .cssfile > button { margin-right: 6px; }
+
+/* inspector cards */
+.inspect { flex: 1; min-height: 0; overflow: auto; padding: 12px; }
+.card { display: flex; flex-direction: column; gap: 10px; }
+.card h3 { margin: 0; font-size: 16px; }
+.cardhead { display: flex; align-items: baseline; gap: 8px; }
+.cardhead q { flex: 1; min-width: 0; font-style: italic; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.cardhead b { font-size: 15px; }
+.cardhead .x:last-child { margin-left: auto; }
+.steps { margin: 0; padding-left: 18px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+.steps b { color: var(--text); }
+.linkbtn { border: 0; background: transparent; color: var(--accent); padding: 0; text-decoration: underline; cursor: pointer; }
+.linkbtn.block { display: block; text-align: left; padding: 3px 0; }
+.says { align-items: center; flex-wrap: wrap; }
+.says input { flex: 1; min-width: 80px; width: auto; }
+.suggest { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.sug.big { text-align: left; padding: 7px 10px; font-size: 13px; border-style: solid; border-color: var(--accent); }
+.sug.big:hover { background: var(--accent); color: #fff; }
+.composer { margin: 0; max-height: none; border-top: 0; background: transparent; padding: 0; animation: none; }
+.card .cssfile summary, .card details summary { cursor: pointer; color: var(--muted); }

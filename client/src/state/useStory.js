@@ -29,6 +29,8 @@ export function useStory() {
   const [mode, setMode] = useState('event'); // 'event' | 'chapter'. Changing it never moves the cursor.
   const [expanded, setExpanded] = useState(() => new Set());
   const [saved, setSaved] = useState(hasSaved); // offline edits are kept in this browser
+  const latest = useRef(story); // the newest story, even between renders: actions that run twice in one click read this
+  latest.current = story; // a story that arrived another way (server, reset) is the newest too
   const syncRef = useRef(sync);
   syncRef.current = sync;
 
@@ -54,6 +56,7 @@ export function useStory() {
 
   // every change goes through commit: new story in memory, and kept in the browser while offline
   const commit = (next) => {
+    latest.current = next;
     setStory(next);
     if (syncRef.current !== 'offline') return;
     later('keep', () => { keepStory(next); setSaved(true); }, 250);
@@ -183,6 +186,21 @@ export function useStory() {
     save('PUT', `/types/${typeId}`, t);
   };
 
+  // ---- the line inspector: change one event as a whole, create entities on the way ----
+  const putEvent = (doc) => {
+    const st = latest.current;
+    commit({ ...st, events: st.events.map((e) => (e.id === doc.id ? doc : e)) });
+    later(`event:${doc.id}`, () => save('PUT', `/events/${encodeURIComponent(doc.id)}`, doc));
+  };
+  const makeEntity = ({ name, type, disposable }) => {
+    const st = latest.current;
+    const entity = { id: newId(st.entities, name), type, name: name.trim(), ...(disposable && { flags: ['disposable'] }) };
+    commit({ ...st, entities: [...st.entities, entity] });
+    save('PUT', `/entities/${encodeURIComponent(entity.id)}`, entity);
+    return entity.id;
+  };
+  const entityFor = (pick) => pick.id ?? makeEntity(pick.new); // a picker's answer -> an id
+
   // ---- types (alien...) ----
   const newType = (name, base, vars) => {
     const r = addType(story.types, { name, base, vars });
@@ -202,5 +220,5 @@ export function useStory() {
     return null;
   };
 
-  return { story, chapters, sync, saved, resetDemo, events, cursor, mode, setMode, step, go, expand, collapse, collapseAll, openCount: expanded.size, pin, setVar, addChapters, editChapter, moveChap, removeChap, link, unlink, editEntity, deleteEntity, putAlias, newAlias, removeAlias, editEvent, addTypeField, newType, removeType, ...view };
+  return { story, chapters, sync, saved, resetDemo, events, cursor, mode, setMode, step, go, expand, collapse, collapseAll, openCount: expanded.size, pin, setVar, addChapters, editChapter, moveChap, removeChap, link, unlink, editEntity, deleteEntity, putAlias, newAlias, removeAlias, editEvent, addTypeField, newType, removeType, putEvent, makeEntity, entityFor, ...view };
 }
