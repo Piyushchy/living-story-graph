@@ -19,3 +19,4 @@ export { setVis, listVis } from './manager.js';
 export { fieldsOf } from './types.js';
 export { quoteAt, mentionedIn } from './quote.js';
 export { addField, setAttr, setDisposable, addType, typeUsers } from './edit.js';
+export { reanchor, lineAt } from './anchor.js';

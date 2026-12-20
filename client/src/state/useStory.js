@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { prepare, positions, stepEvent, stepChapter, fold, focusEvents, focusIds, buildGraph, setVis, listVis, foldAway, labels, addLink, moveChapter, removeChapter, eventsUsing, addField, newId, addType, typeUsers } from '@core';
+import { prepare, positions, stepEvent, stepChapter, fold, focusEvents, focusIds, buildGraph, setVis, listVis, foldAway, labels, addLink, moveChapter, removeChapter, eventsUsing, addField, newId, addType, typeUsers, reanchor } from '@core';
 import { loadStory, fetchStory, chaptersOf, keepStory, forgetStory, sampleStory, hasSaved } from '../data/story.js';
 import { api, later, cancel, serial } from '../data/api.js';
 import { cssKey } from '../style/varsCss.js';
@@ -97,12 +97,16 @@ export function useStory() {
     return added;
   };
 
+  // typing in a chapter: links inside the edited words follow them (see reanchor)
   const editChapter = (id, patch) => {
     const ch = list.find((c) => c.id === id);
     if (!ch) return;
     const next = { ...ch, ...patch };
-    commit({ ...story, chapterList: list.map((c) => (c.id === id ? next : c)) });
+    const moved = patch.text === undefined ? [] : reanchor(story.events, ch.no, ch.text, next.text);
+    const byId = new Map(moved.map((e) => [e.id, e]));
+    commit({ ...story, chapterList: list.map((c) => (c.id === id ? next : c)), events: byId.size ? story.events.map((e) => byId.get(e.id) ?? e) : story.events });
     later(`chapter:${id}`, () => save('PUT', `/chapters/${id}`, { title: next.title, text: next.text }));
+    for (const e of moved) later(`event:${e.id}`, () => save('PUT', `/events/${encodeURIComponent(e.id)}`, e));
   };
 
   // move / remove renumber events and aliases too, using the same pure functions as the server
