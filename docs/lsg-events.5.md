@@ -65,7 +65,8 @@ An alias is the name shown while `from <= cursor <= to`; the latest match wins,
 otherwise `name`. The `id` never changes, so renaming never breaks a link, and a
 clone is just another entity with a `clone` event.
 
-`disposable` entities appear in events but never become nodes.
+`disposable` entities are nodes only while the current events point at them (their
+`entities`, or anything their `emits` mention); they are never pinned and leave nothing behind.
 
 # TYPES
 

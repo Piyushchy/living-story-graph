@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { prepare, fold, displayName, focusEvents, focusIds, buildGraph, setVis, listVis } from '../src/index.js';
+import { prepare, fold, displayName, focusEvents, focusIds, focusTouched, buildGraph, setVis, listVis } from '../src/index.js';
 import { rawEvents, entities, aliases, types, chapter1 } from './helpers.js';
 
 const events = prepare(rawEvents);
@@ -8,7 +8,7 @@ const graphAt = (cursor, mode = 'event', evs = events, expanded = new Set()) => 
   const state = fold(evs, cursor);
   const focused = focusEvents(evs, cursor, mode);
   const focus = focusIds(focused, state);
-  return buildGraph({ state, entities, types, aliases, cursor, focus, focused, expanded });
+  return buildGraph({ state, entities, types, aliases, cursor, focus, focused, expanded, touched: focusTouched(evs, focused) });
 };
 const names = (g) => g.nodes.map((n) => n.id).sort();
 
@@ -34,9 +34,13 @@ test('aliases: the name changes with the cursor', () => {
   assert.equal(displayName(lex, aliases, [1, 7]), 'Lex');
 });
 
-test('disposable entities never become nodes', () => {
-  const g = graphAt([1, 6], 'chapter');
-  assert.ok(!names(g).includes('streamer') && !names(g).includes('client'));
+test('disposable entities are on the graph only while the current event touches them', () => {
+  assert.ok(names(graphAt([1, 6])).includes('streamer')); // the event that has the streamer
+  assert.ok(!names(graphAt([1, 7])).includes('streamer')); // the story moved on: gone
+  assert.ok(names(graphAt([1, 6], 'chapter')).includes('streamer')); // "the chapter so far" still touches it
+  const star = graphAt([1, 1]).nodes.find((n) => n.id === 'star'); // reached only through the event's emits
+  assert.ok(star?.disposable && star.focused);
+  assert.ok(!names(graphAt([1, 2])).includes('star'));
 });
 
 test('event mode at 1.5: earth pinned, park focused, chain collapsed to a symbol', () => {
@@ -53,7 +57,7 @@ test('the symbol can be expanded', () => {
 test('switching to chapter mode keeps the cursor and highlights the chapter so far', () => {
   const ev = graphAt([1, 3], 'event');
   const ch = graphAt([1, 3], 'chapter');
-  assert.deepEqual(ev.nodes.filter((n) => n.focused).map((n) => n.id).sort(), ['chubby-man', 'new-universe', 'small-room', 'treasure']);
+  assert.deepEqual(ev.nodes.filter((n) => n.focused).map((n) => n.id).sort(), ['chubby-man', 'client', 'new-universe', 'small-room', 'solar-system', 'treasure']);
   assert.ok(ch.nodes.find((n) => n.id === 'elisian-network').focused);
   assert.ok(!names(ch).includes('lex')); // nothing past 1.3 leaks in
 });

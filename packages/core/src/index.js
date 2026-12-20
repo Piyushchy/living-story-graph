@@ -13,7 +13,7 @@ export { eventsUsing } from './usage.js';
 export { splitNovel } from './novel.js';
 export { slotFor, shiftFrom } from './slot.js';
 export { addLink } from './compose.js';
-export { focusEvents, focusIds } from './focus.js';
+export { focusEvents, focusIds, focusTouched } from './focus.js';
 export { buildGraph, effectiveVis } from './graph.js';
 export { setVis, listVis } from './manager.js';
 export { fieldsOf } from './types.js';

@@ -1,9 +1,9 @@
 import { readStyle } from '../style/readStyle.js';
 
-export const NODE_DEFAULTS = { fill: '#8b8fa3', ring: '#4a4e63', size: '14', shape: 'circle', alpha: '1', glow: '0', label: '#e6e6ea' };
+export const NODE_DEFAULTS = { fill: '#8b8fa3', ring: '#4a4e63', size: '14', shape: 'circle', alpha: '1', glow: '0', dash: '0', label: '#e6e6ea' };
 export const EDGE_DEFAULTS = { stroke: '#5a5f78', width: '1.5', dash: '0', label: '#9aa0b8' };
 
-export const nodeClasses = (n) => `t-${n.type} is-${n.status.state ?? 'none'}${n.seen === 'mentioned' ? ' is-mentioned' : ''}`;
+export const nodeClasses = (n) => `t-${n.type} is-${n.status.state ?? 'none'}${n.seen === 'mentioned' ? ' is-mentioned' : ''}${n.disposable ? ' is-disposable' : ''}`;
 const customKeys = (vars = {}) => [...new Set(Object.values(vars).flatMap(Object.keys))];
 const num = (v, d) => (v !== '' && Number.isFinite(Number(v)) ? Number(v) : d);
 

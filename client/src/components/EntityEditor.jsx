@@ -23,7 +23,7 @@ export default function EntityEditor({ entity, types, aliases, cursor, edit }) {
           {Object.keys(types).filter((t) => t !== 'general').map((t) => <option key={t} value={t}>{types[t].name}</option>)}
         </select>
       </div>
-      <label className="tick"><input type="checkbox" checked={!!entity.flags?.includes('disposable')} onChange={(e) => put(setDisposable(entity, e.target.checked))} /> disposable (in events, never on the graph)</label>
+      <label className="tick"><input type="checkbox" checked={!!entity.flags?.includes('disposable')} onChange={(e) => put(setDisposable(entity, e.target.checked))} /> disposable (on the graph only while the story is at it)</label>
 
       <span className="lab">Fields</span>
       {fields.map((f) => (

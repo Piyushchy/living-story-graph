@@ -6,11 +6,17 @@ export const effectiveVis = (state, types, e) => state.vis[e.id] ?? types[e.type
 const isDisposable = (e) => e.flags?.includes('disposable');
 
 // state + entities + focus -> what to draw. Pure data, no styling.
-export function buildGraph({ state, entities, types, aliases, cursor, focus, focused, expanded }) {
-  const live = entities.filter((e) => state.seen[e.id] && !isDisposable(e));
+// A disposable entity is a small presence: it is on the graph while the current events touch it
+// (a king's "subjects", "the center of a star") and gone as soon as they do not. It is never
+// pinned or opened by hand, and it leaves nothing behind.
+// `touched`: ids the current events point at, emits included (see focusTouched); defaults to their own entities.
+export function buildGraph({ state, entities, types, aliases, cursor, focus, focused, expanded, touched = new Set(focused.flatMap((e) => e.entities ?? [])) }) {
+  const live = entities.filter((e) => (isDisposable(e) ? touched.has(e.id) : state.seen[e.id]));
+  const scene = new Set(live.filter(isDisposable).map((e) => e.id));
+  const inFocus = new Set([...focus, ...scene]);
   const ids = live.map((e) => e.id);
-  const pinned = new Set(live.filter((e) => effectiveVis(state, types, e) === 'pin').map((e) => e.id));
-  const shown = visible({ ids, pinned, focus, expanded });
+  const pinned = new Set(live.filter((e) => !isDisposable(e) && effectiveVis(state, types, e) === 'pin').map((e) => e.id));
+  const shown = visible({ ids, pinned, focus: inFocus, expanded });
   const names = labels({ entities: live, aliases, state, cursor });
 
   const links = [];
@@ -27,7 +33,8 @@ export function buildGraph({ state, entities, types, aliases, cursor, focus, foc
     ...names.get(e.id), // name + hint
     seen: state.seen[e.id],
     status: { ...(types[e.type]?.state ? { state: types[e.type].state } : {}), ...state.status[e.id] },
-    focused: focus.has(e.id),
+    focused: inFocus.has(e.id),
+    disposable: scene.has(e.id),
     pinned: pinned.has(e.id),
     loose: expanded.has(e.id) && !pinned.has(e.id) && !focus.has(e.id), // open only because the user opened it
   }));

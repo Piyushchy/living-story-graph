@@ -70,7 +70,10 @@ function drawNode(ctx, n, k, selected) {
   ctx.shadowBlur = 0;
   ctx.strokeStyle = st.ring;
   ctx.lineWidth = 3;
+  const dash = String(st.dash).split(/[\s,]+/).map(Number).filter((d) => d > 0);
+  ctx.setLineDash(dash);
   ctx.stroke();
+  ctx.setLineDash([]);
   if (n.id === selected) {
     ctx.setLineDash([4, 3]);
     ctx.beginPath();
