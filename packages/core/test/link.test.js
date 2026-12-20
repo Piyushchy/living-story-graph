@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { splitNovel, slotFor, shiftFrom, addLink, prepare, fold } from '../src/index.js';
+import { splitNovel, headingOf, chapterLabel, slotFor, shiftFrom, addLink, prepare, fold } from '../src/index.js';
 import { rawEvents, entities, aliases, types, chapter1 } from './helpers.js';
 
 // ---------- splitNovel ----------
@@ -24,6 +24,16 @@ test('text before the first heading is kept; a heading with nothing under it is 
 
 test('scene breaks and rules are not chapter breaks', () => {
   assert.equal(splitNovel('One.\n\n*****\n\nTwo.\n\n---\n\nThree.').length, 1);
+});
+
+test('headingOf reads the first line only; chapterLabel prefers a real title', () => {
+  assert.equal(headingOf('\n\n# The Inn\nText'), 'The Inn');
+  assert.equal(headingOf('Chapter 12: Rain\nText'), 'Chapter 12: Rain');
+  assert.equal(headingOf('Once upon a time\n# Not first'), null);
+  assert.equal(headingOf(''), null);
+  assert.equal(chapterLabel({ title: 'Chapter 3', text: '# The Inn\nText' }), 'The Inn'); // placeholder title: use the heading
+  assert.equal(chapterLabel({ title: 'My own', text: '# The Inn\nText' }), 'My own'); // a title someone chose wins
+  assert.equal(chapterLabel({ title: 'Chapter 3', text: 'No heading here' }), 'Chapter 3');
 });
 
 // ---------- slot ----------

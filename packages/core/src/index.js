@@ -10,7 +10,7 @@ export { labels, tagged } from './labels.js';
 export { newId, matches } from './identity.js';
 export { moveChapter, removeChapter } from './renumber.js';
 export { eventsUsing } from './usage.js';
-export { splitNovel } from './novel.js';
+export { splitNovel, headingOf, chapterLabel } from './novel.js';
 export { slotFor, shiftFrom } from './slot.js';
 export { addLink } from './compose.js';
 export { focusEvents, focusIds, focusTouched } from './focus.js';

@@ -1,10 +1,20 @@
 /* the text tile: chapter strip + editable text with marks underneath */
 .write { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 8px 12px 0; gap: 8px; }
 .write .welcome { font-size: 18px; margin: 8px 0 0; }
-.strip { flex: none; display: flex; flex-direction: column; gap: 6px; }
-.chips { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; }
-.chips button { flex: none; white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
-.chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.strip { position: relative; flex: none; display: flex; flex-direction: column; gap: 6px; }
+.chapnav { display: flex; align-items: center; gap: 6px; }
+.chapno { width: 4.4em; flex: none; text-align: center; font-variant-numeric: tabular-nums; }
+.chaptitle { flex: 1; min-width: 0; display: flex; justify-content: space-between; gap: 8px; text-align: left; }
+.chaptitle span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picker { position: absolute; z-index: 5; top: 100%; left: 0; right: 0; margin-top: 4px; padding: 8px; display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+.picker p { margin: 0; font-size: 12px; }
+.plist { overflow: auto; }
+.plist > div { position: relative; }
+.plist [role='option'] { position: absolute; left: 0; right: 0; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 6px; cursor: pointer; }
+.plist [role='option'] b { flex: none; min-width: 3.4em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.plist [role='option'] span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plist [role='option'].act { background: var(--line); }
+.plist [role='option'][aria-selected='true'] { color: var(--accent); }
 .chapterbar input { flex: 1; min-width: 0; width: auto; font-weight: 600; }
 .scroller { flex: 1; min-height: 0; overflow: auto; margin: 0 -12px; padding: 0 12px 40px; }
 .hl { position: relative; }

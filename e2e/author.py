@@ -19,7 +19,7 @@ with sync_playwright() as p:
     page.get_by_label("Paste novel").fill(NOVEL)
     import re
     page.get_by_role("button", name=re.compile(r"^Add (\d+ )?chapter")).click(); page.wait_for_timeout(400)
-    page.get_by_role("navigation", name="Chapters").get_by_role("button", name=re.compile(r"The Arrival")).last.click(); page.wait_for_timeout(400)
+    page.locator(".chaptitle").click(); page.get_by_role("listbox", name="Chapter list").get_by_role("option").filter(has_text="The Arrival").last.click(); page.wait_for_timeout(400)
     v = ta.input_value(); check("novel imported", "Mira walked" in v, v[:40])
     s = v.index("Tom shouted at Mira."); sel(s, s + len("Tom shouted at Mira."))
     check("selection opens composer", page.get_by_label("Link the selected line").is_visible())
