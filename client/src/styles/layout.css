@@ -1,0 +1,16 @@
+/* tiling layout: splits, gutters, tiles */
+.workspace { min-height: 0; min-width: 0; display: flex; }
+.workspace > * { flex: 1; min-width: 0; min-height: 0; }
+.split { display: flex; min-width: 0; min-height: 0; height: 100%; width: 100%; }
+.split.row { flex-direction: row; }
+.split.col { flex-direction: column; }
+.cell { min-width: 0; min-height: 0; display: flex; }
+.cell > * { flex: 1; min-width: 0; min-height: 0; }
+.gutter { flex: none; background: var(--line); transition: background 0.15s; touch-action: none; }
+.split.row > .gutter { width: 5px; cursor: col-resize; }
+.split.col > .gutter { height: 5px; cursor: row-resize; }
+.gutter:hover, .gutter:focus-visible, .gutter:active { background: var(--accent); outline: none; }
+.tile { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--panel); }
+.tilebar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 2px 6px 2px 12px; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
+.tilebody { flex: 1; min-height: 0; min-width: 0; position: relative; display: flex; flex-direction: column; }
+.tilebody > .pane { flex: 1; }
