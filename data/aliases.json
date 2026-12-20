@@ -1,0 +1,4 @@
+[
+  { "entity": "lex", "text": "a young man", "from": [1, 5], "to": [1, 6] },
+  { "entity": "lex-system", "text": "Shooting star", "from": [1, 8], "to": [1, 9] }
+]

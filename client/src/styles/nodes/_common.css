@@ -1,0 +1,2 @@
+/* States any node can have. The canvas reads these through readStyle(). */
+.is-mentioned { --alpha: 0.55; }

@@ -1,0 +1,28 @@
+# docker compose up --build      then open http://localhost:3001
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      MONGO_DB: lsg
+      # SEED: "0"   # set to 0 to start with an empty story instead of the sample chapter
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:

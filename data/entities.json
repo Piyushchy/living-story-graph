@@ -1,0 +1,23 @@
+[
+  { "id": "chubby-man", "type": "character", "name": "Chubby man", "attrs": { "age": "12 Elisian cycles", "gender": "male" } },
+  { "id": "lex", "type": "character", "name": "Lex", "attrs": { "gender": "male" } },
+  { "id": "client", "type": "character", "name": "Client", "flags": ["disposable"] },
+  { "id": "streamer", "type": "character", "name": "Online streamer", "flags": ["disposable"] },
+
+  { "id": "treasure", "type": "item", "name": "Treasure" },
+  { "id": "systems", "type": "item", "name": "Systems" },
+  { "id": "lex-system", "type": "item", "name": "System" },
+
+  { "id": "elisian-network", "type": "organization", "name": "Elisian network" },
+  { "id": "gaming-company", "type": "organization", "name": "Gaming company" },
+  { "id": "midnight-inn", "type": "organization", "name": "Midnight Inn" },
+
+  { "id": "small-room", "type": "location", "name": "Small room" },
+  { "id": "star", "type": "location", "name": "Unnamed star", "flags": ["disposable"] },
+  { "id": "solar-system", "type": "location", "name": "Solar system of little renown", "flags": ["disposable"] },
+  { "id": "new-universe", "type": "location", "name": "Newly formed universe" },
+  { "id": "earth", "type": "location", "name": "Earth" },
+  { "id": "usa", "type": "location", "name": "USA" },
+  { "id": "nyc", "type": "location", "name": "New York City" },
+  { "id": "chelsea-park", "type": "location", "name": "Chelsea Waterside Park" }
+]

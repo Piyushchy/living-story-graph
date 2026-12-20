@@ -1,0 +1,14 @@
+{
+  "general": {
+    "name": "General",
+    "fields": [
+      { "key": "age", "label": "Age" },
+      { "key": "gender", "label": "Gender" },
+      { "key": "personality", "label": "Personality" }
+    ]
+  },
+  "character": { "name": "Character", "extends": "general", "vis": "pin", "state": "alive", "vars": {} },
+  "location": { "name": "Location", "vis": "auto", "vars": {} },
+  "item": { "name": "Item", "vis": "pin", "vars": {} },
+  "organization": { "name": "Organization", "vis": "pin", "vars": {} }
+}

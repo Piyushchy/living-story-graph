@@ -1,0 +1,8 @@
+/* Item nodes. */
+.t-item {
+  --fill: #e0a040;
+  --ring: #8a6224;
+  --size: 11;
+  --shape: diamond;
+  --label: #f2dcb0;
+}

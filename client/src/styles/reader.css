@@ -1,0 +1,67 @@
+/* the reader pane, the composer under it, and the chapters tab */
+.pane.flex { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+.reader { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.readbar { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.readbar select { max-width: 55%; }
+.reader .prose { flex: 1; min-height: 80px; overflow: auto; user-select: text; }
+
+.composer { flex: none; max-height: 62%; overflow: auto; margin: 8px -12px 0; padding: 10px 12px 12px; border-top: 1px solid var(--accent); background: #1b1b22; animation: rise 0.2s ease-out; }
+@keyframes rise { from { transform: translateY(8px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .composer { animation: none; } }
+.composer header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.composer q { flex: 1; min-width: 0; font-style: italic; color: var(--muted); }
+.kinds { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.kinds button.on, .seg button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cform { display: flex; flex-direction: column; gap: 8px; }
+.cform textarea, .cform .wide, .chapters textarea { width: 100%; background: #17171c; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; color: inherit; resize: vertical; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.lab { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.picker input { width: 100%; }
+.opts { list-style: none; margin: 4px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.opts li { display: flex; gap: 6px; align-items: center; border-bottom: 1px solid var(--line); }
+.opts li:last-child { border-bottom: 0; }
+.opts button { flex: 1; text-align: left; border: 0; border-radius: 0; background: transparent; }
+.opts button:hover { background: #26262f; }
+.opts .make { background: #1f1f28; padding-right: 6px; }
+.pickchip { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 3px 4px 3px 9px; border: 1px solid var(--line); border-radius: 99px; background: #26262f; }
+.pickchip select { padding: 1px 4px; font-size: 12px; }
+.chipsrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.found { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sug { font-size: 12px; padding: 1px 8px; border-radius: 99px; border-style: dashed; }
+.tick { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+.x { padding: 0 7px; border-color: transparent; background: transparent; color: var(--muted); }
+.x:hover { color: var(--text); }
+.go { align-self: flex-start; background: var(--accent); border-color: var(--accent); color: #fff; }
+button.danger { background: #7a2631; border-color: #c4485a; color: #fff; }
+.reset { font-size: 12px; padding: 2px 8px; }
+
+.chapters .import { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.chapters .file { font-size: 12px; color: var(--muted); }
+.chapters .preview { border: 1px dashed var(--line); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.chapters .line { gap: 6px; }
+.chapters .line input { flex: 1; width: auto; }
+.chapters .line.sub { padding-left: 24px; }
+.chapters .line.sub > span:first-child { flex: 1; }
+.chapters .line > .n { flex: none; width: 18px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.chrow { margin-bottom: 8px; }
+.ev .x { float: right; }
+
+/* entity editor */
+.infobar { display: flex; gap: 8px; margin-bottom: 10px; }
+.infobar .picker { flex: 1; }
+.infobar button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.editor { display: flex; flex-direction: column; gap: 8px; }
+.editor .line input { flex: 1; width: auto; min-width: 0; }
+.editor .line input[size] { flex: none; width: 52px; }
+.editor .line > span:first-child { flex: 0 0 90px; }
+.wipe { align-self: flex-start; margin-top: 6px; }
+.problem { margin: 0; color: #f5a524; font-size: 12px; }
+.ev .wide { width: 100%; margin-top: 4px; }
+
+/* new type form + css file */
+.typeform { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 8px; border: 1px dashed var(--line); border-radius: 8px; }
+.typeform .form { margin: 0; align-items: center; }
+.typeform input[type="color"] { padding: 0; width: 34px; height: 24px; }
+.cssfile { margin-top: 12px; }
+.cssfile pre { background: #17171c; border-radius: 6px; padding: 8px; font-size: 12px; overflow: auto; white-space: pre-wrap; }
+.cssfile > button { margin-right: 6px; }

@@ -1,0 +1,319 @@
+[
+  {
+    "id": "e1",
+    "at": [
+      1,
+      1
+    ],
+    "kind": "custom",
+    "text": "Chubby man lies in bed, bored out of his mind",
+    "quote": "a slightly chubby man was lying in bed with his feet up in the air",
+    "entities": [
+      "chubby-man",
+      "small-room"
+    ],
+    "emits": [
+      {
+        "kind": "parent",
+        "child": "small-room",
+        "parent": "star",
+        "how": {
+          "star": "mentioned"
+        }
+      },
+      {
+        "kind": "parent",
+        "child": "star",
+        "parent": "solar-system",
+        "how": {
+          "solar-system": "mentioned"
+        }
+      },
+      {
+        "kind": "located",
+        "entity": "chubby-man",
+        "place": "small-room"
+      }
+    ]
+  },
+  {
+    "id": "e2",
+    "at": [
+      1,
+      2
+    ],
+    "kind": "custom",
+    "text": "A promising treasure manufacturer on the Elisian network",
+    "quote": "already one of the most promising treasure manufacturers on the Elisian network",
+    "entities": [
+      "chubby-man",
+      "elisian-network"
+    ],
+    "how": {
+      "elisian-network": "mentioned"
+    },
+    "emits": [
+      {
+        "kind": "relation",
+        "from": "chubby-man",
+        "to": "elisian-network",
+        "label": "member of"
+      }
+    ]
+  },
+  {
+    "id": "e3",
+    "at": [
+      1,
+      3
+    ],
+    "kind": "custom",
+    "text": "A client commissions a rare treasure and funds it with Protos energy",
+    "quote": "his client even provided him with access to Protos energy from a newly formed universe",
+    "entities": [
+      "chubby-man",
+      "client",
+      "treasure",
+      "new-universe"
+    ],
+    "how": {
+      "client": "mentioned"
+    },
+    "emits": [
+      {
+        "kind": "relation",
+        "from": "client",
+        "to": "chubby-man",
+        "label": "commissions",
+        "tone": "friendly"
+      },
+      {
+        "kind": "relation",
+        "from": "chubby-man",
+        "to": "treasure",
+        "label": "manufactures"
+      },
+      {
+        "kind": "parent",
+        "child": "solar-system",
+        "parent": "new-universe"
+      }
+    ]
+  },
+  {
+    "id": "e4",
+    "at": [
+      1,
+      4
+    ],
+    "kind": "custom",
+    "text": "He makes the Systems: treasures with souls, released into the universe",
+    "quote": "He called them Systems.",
+    "entities": [
+      "chubby-man",
+      "systems"
+    ],
+    "emits": [
+      {
+        "kind": "relation",
+        "from": "chubby-man",
+        "to": "systems",
+        "label": "created"
+      }
+    ]
+  },
+  {
+    "id": "e5",
+    "at": [
+      1,
+      5
+    ],
+    "kind": "custom",
+    "text": "Lex sits in Chelsea Waterside Park at midnight",
+    "quote": "On Earth, in New York City, at midnight in Chelsea Waterside Park",
+    "entities": [
+      "lex",
+      "chelsea-park"
+    ],
+    "emits": [
+      {
+        "kind": "parent",
+        "child": "chelsea-park",
+        "parent": "nyc",
+        "how": {
+          "nyc": "mentioned"
+        }
+      },
+      {
+        "kind": "parent",
+        "child": "nyc",
+        "parent": "usa",
+        "inferred": true,
+        "how": {
+          "usa": "mentioned"
+        }
+      },
+      {
+        "kind": "parent",
+        "child": "usa",
+        "parent": "earth",
+        "inferred": true,
+        "how": {
+          "earth": "mentioned"
+        }
+      },
+      {
+        "kind": "vis",
+        "entity": "earth",
+        "vis": "pin"
+      },
+      {
+        "kind": "located",
+        "entity": "lex",
+        "place": "chelsea-park"
+      }
+    ]
+  },
+  {
+    "id": "e6",
+    "at": [
+      1,
+      6
+    ],
+    "kind": "custom",
+    "text": "A streamer's viral rant sells his game; a gaming company buys it for $7M",
+    "quote": "he ended up selling it for a little over $7 million",
+    "entities": [
+      "lex",
+      "streamer",
+      "gaming-company"
+    ],
+    "how": {
+      "streamer": "mentioned",
+      "gaming-company": "mentioned"
+    },
+    "emits": [
+      {
+        "kind": "relation",
+        "from": "streamer",
+        "to": "lex",
+        "label": "viral rant",
+        "tone": "hostile"
+      },
+      {
+        "kind": "relation",
+        "from": "gaming-company",
+        "to": "lex",
+        "label": "bought his game"
+      }
+    ]
+  },
+  {
+    "id": "e7",
+    "at": [
+      1,
+      7
+    ],
+    "kind": "custom",
+    "text": "Lex, bored with life, gets up to leave the park",
+    "quote": "Lex let out a deep sigh before getting up.",
+    "entities": [
+      "lex",
+      "chelsea-park"
+    ]
+  },
+  {
+    "id": "e8",
+    "at": [
+      1,
+      8
+    ],
+    "kind": "custom",
+    "text": "Lex wishes on a shooting star, and it turns toward him",
+    "quote": "Wish something fun would come my way",
+    "entities": [
+      "lex",
+      "lex-system"
+    ],
+    "emits": [
+      {
+        "kind": "relation",
+        "from": "lex-system",
+        "to": "systems",
+        "label": "one of the"
+      }
+    ]
+  },
+  {
+    "id": "e9",
+    "at": [
+      1,
+      9
+    ],
+    "kind": "custom",
+    "text": "It hits him on the back of the head and knocks him out",
+    "quote": "something hit him in the back of his head and knocked him out",
+    "entities": [
+      "lex",
+      "lex-system"
+    ],
+    "emits": [
+      {
+        "kind": "relation",
+        "from": "lex-system",
+        "to": "lex",
+        "label": "strikes",
+        "tone": "hostile"
+      },
+      {
+        "kind": "status",
+        "entity": "lex",
+        "set": {
+          "state": "unconscious"
+        }
+      }
+    ]
+  },
+  {
+    "id": "e10",
+    "at": [
+      1,
+      10
+    ],
+    "kind": "custom",
+    "text": "He wakes: assimilation complete, Host Designation The Innkeeper",
+    "quote": "Welcome to Midnight Inn. Host Designation: The Innkeeper.",
+    "entities": [
+      "lex",
+      "lex-system",
+      "midnight-inn"
+    ],
+    "how": {
+      "midnight-inn": "mentioned"
+    },
+    "emits": [
+      {
+        "kind": "status",
+        "entity": "lex",
+        "set": {
+          "state": "alive",
+          "title": "The Innkeeper"
+        }
+      },
+      {
+        "kind": "relation",
+        "from": "lex-system",
+        "to": "lex",
+        "label": "assimilated into",
+        "tone": "friendly"
+      },
+      {
+        "kind": "relation",
+        "from": "lex",
+        "to": "midnight-inn",
+        "label": "innkeeper of",
+        "tone": "friendly"
+      }
+    ]
+  }
+]

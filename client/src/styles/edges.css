@@ -1,0 +1,9 @@
+/* Lines. Relationships carry a tone; the rest are structural.
+   Variables: stroke, width, dash (0 = solid), label. Change a line style here and nowhere else. */
+.e-neutral  { --stroke: #6b7090; --width: 1.5; --dash: 0; --label: #9aa0b8; }
+.e-friendly { --stroke: #3ecf8e; --width: 2;   --dash: 0; --label: #8fe3bd; }
+.e-hostile  { --stroke: #e5484d; --width: 2;   --dash: 0; --label: #f09a9d; }
+.e-contains { --stroke: #4e8fd6; --width: 1.5; --dash: 5; --label: #8db8ea; }
+.e-clone    { --stroke: #9b6bd6; --width: 1.5; --dash: 3; --label: #c4a2ea; }
+.e-located  { --stroke: #45b7a6; --width: 1.5; --dash: 0; --label: #8fdccf; }
+.e-event    { --stroke: #f5d36b; --width: 1.2; --dash: 2; --label: #f5d36b; }
