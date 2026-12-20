@@ -25,9 +25,20 @@ a server is connected.
 # WRITING
 
 The chapter is a plain text editor. Type, cut, paste: there is no separate edit mode.
-Above it, the chapter strip: click to open a chapter, **＋** for a new one, **Import…**
-to paste a whole novel, a title box to rename, ← → to move, **Delete** (two clicks; it
-says how many links go with it).
+Above it, the chapter bar, built for a story of any length (thousands of chapters
+included):
+
+    ‹  [ 12 ] of 3003  [ Arc 12: The Road ▾ ]  ›   ＋   Import…
+
+The number is a box: type one and press Enter to jump there. ‹ › step to the previous
+or next chapter. The title opens a searchable list: type a number ("12" finds 12, 120,
+121…) or part of a title, move with the arrow keys, Enter opens, Escape closes. Only the
+rows in view exist in the page, so the list costs the same at 5 chapters or 5000.
+
+A chapter is listed under its title; while the title is still the placeholder
+"Chapter N" and the text opens with a heading (`# The Inn`, `Chapter 12: Rain`), that
+heading is used instead (`chapterLabel`). Below the bar: a box to rename the open
+chapter, ← → to move it, **Delete** (two clicks; it says how many links go with it).
 
 Links follow your edits. Type inside a linked line and the link grows with it; select
 a whole linked line and type over it and the link follows the new words; cut off one
@@ -37,7 +48,8 @@ the link is left as it was: it is still in the Events list.
 ## Import
 
 Paste a novel (or open a `.md` / `.txt` file). It is split at headings and shown as
-a preview whose titles you can edit before adding:
+a preview whose titles you can edit before adding (the first 50 are editable; the rest keep
+their headings and can be renamed afterwards):
 
     # Title  ## Title  ### Title        markdown headings
     Chapter 3: The Inn                  a line that starts with
