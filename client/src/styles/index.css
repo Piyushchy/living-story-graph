@@ -1,0 +1,9 @@
+/* One file per node type, one for edges. Nothing here knows about anything else. */
+@import './base.css';
+@import './nodes/_common.css';
+@import './nodes/character.css';
+@import './nodes/location.css';
+@import './nodes/item.css';
+@import './nodes/organization.css';
+@import './edges.css';
+@import './reader.css';

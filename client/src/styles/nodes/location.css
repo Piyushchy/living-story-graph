@@ -1,0 +1,8 @@
+/* Location nodes. */
+.t-location {
+  --fill: #3aa6b9;
+  --ring: #2a6f7c;
+  --size: 11;
+  --shape: square;
+  --label: #bfe6ee;
+}

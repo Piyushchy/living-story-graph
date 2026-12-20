@@ -1,0 +1,12 @@
+{
+  "name": "living-story-graph",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"packages/core/test/*.test.js\" && npm --prefix server test",
+    "test:core": "node --test \"packages/core/test/*.test.js\"",
+    "start": "npm --prefix server start",
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build"
+  }
+}

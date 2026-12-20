@@ -1,0 +1,17 @@
+/* Character nodes.
+   Variables are scoped to .t-character, so another type can reuse the same
+   names (--fill, --ring...) with different values and nothing clashes.
+   Variables: fill, ring, size, shape (circle|square|diamond|hex|triangle), alpha, glow, label. */
+.t-character {
+  --fill: #7c6af7;
+  --ring: #4a4e63;
+  --size: 14;
+  --shape: circle;
+  --glow: 0;
+  --label: #e6e6ea;
+}
+
+/* ---- ready-made status colours: change these, or copy a line to add a new state ---- */
+.t-character.is-alive       { --ring: #3ecf8e; }
+.t-character.is-dead        { --ring: #e5484d; --fill: #4a3a3f; }
+.t-character.is-unconscious { --ring: #f5a524; }

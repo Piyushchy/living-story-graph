@@ -1,0 +1,7 @@
+{
+  "name": "@lsg/core",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.js",
+  "description": "Pure story-graph logic: events in, graph model out. No I/O, no DOM."
+}

@@ -1,0 +1,8 @@
+/* Organization nodes. */
+.t-organization {
+  --fill: #d1658a;
+  --ring: #8a3f5c;
+  --size: 12;
+  --shape: hex;
+  --label: #f0c4d3;
+}
