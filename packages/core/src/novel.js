@@ -6,6 +6,17 @@ const CHAPTER = /^(chapter|prologue|epilogue|interlude)\b.{0,70}$/i;
 
 const titleOf = (line) => HEADING.exec(line)?.[1] ?? (CHAPTER.test(line.trim()) ? line.trim() : null);
 
+// The heading a chapter's text opens with, if it opens with one ("# The Inn", "Chapter 12: Rain").
+// Only the first non-empty line is looked at, so this is cheap enough to run on every chapter.
+export function headingOf(text) {
+  const first = text.slice(0, 300).split('\n').find((l) => l.trim());
+  return first ? titleOf(first) : null;
+}
+
+// What to call a chapter in lists: its title, unless that is still the placeholder "Chapter N"
+// and the text opens with a heading of its own.
+export const chapterLabel = (c) => (/^Chapter \d+$/.test(c.title) ? headingOf(c.text) : null) ?? c.title;
+
 export function splitNovel(src) {
   const parts = [{ title: null, lines: [] }];
   for (const line of src.replace(/\r\n?/g, '\n').split('\n')) {
