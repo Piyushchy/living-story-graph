@@ -10,6 +10,13 @@ MERN: MongoDB, Express, React, Node. Small modules that pass plain data to each 
 docker compose up --build        # then open http://localhost:3001
 ```
 
+## GitHub Pages
+
+The `main` branch deploys automatically to
+https://piyushchy.github.io/living-story-graph/ . Pages runs the browser-only
+demo: it has no server or shared database, and each visitor's work is saved in
+that browser. For persistent shared data, run the full app with Docker instead.
+
 Without Docker (in-memory store, nothing to install but Node 22):
 
 ```
