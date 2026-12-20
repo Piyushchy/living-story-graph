@@ -196,8 +196,8 @@ STATIC_DIR  (empty)   serve the built client from this directory
 ## TESTS
 
 ```
-npm test                                      82 core tests, 23 server tests; no database needed
-python3 e2e/<name>.py                         browser checks: layout, write, author, firstrun
+npm test                                      91 core tests, 23 server tests; no database needed
+python3 e2e/<name>.py                         browser checks: layout, write, author, firstrun, scene
 MONGO_URL=mongodb://localhost:27017 npm --prefix server test
                                               also runs the store tests against MongoDB
 ```
