@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { prepare, positions, stepEvent, stepChapter, fold, focusEvents, focusIds, buildGraph, setVis, listVis, foldAway, labels, addLink, moveChapter, removeChapter, eventsUsing, addField, newId, addType, typeUsers, reanchor } from '@core';
+import { prepare, positions, stepEvent, stepChapter, fold, focusEvents, focusIds, focusTouched, buildGraph, setVis, listVis, foldAway, labels, addLink, moveChapter, removeChapter, eventsUsing, addField, newId, addType, typeUsers, reanchor } from '@core';
 import { loadStory, fetchStory, chaptersOf, keepStory, forgetStory, sampleStory, blankStory, hasSaved } from '../data/story.js';
 import { api, later, cancel, serial } from '../data/api.js';
 import { cssKey } from '../style/varsCss.js';
@@ -48,7 +48,7 @@ export function useStory() {
     const state = fold(events, cursor);
     const focused = focusEvents(events, cursor, mode);
     const focus = focusIds(focused, state);
-    const graph = buildGraph({ state, entities, types, aliases, cursor, focus, focused, expanded });
+    const graph = buildGraph({ state, entities, types, aliases, cursor, focus, focused, expanded, touched: focusTouched(events, focused) });
     // names for every entity, disposable ones too (the graph only labels what it can show)
     const names = labels({ entities, aliases, state, cursor });
     return { state, focused, graph, names, vis: listVis(state, entities, types) };

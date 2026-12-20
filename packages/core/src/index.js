@@ -13,7 +13,7 @@ export { eventsUsing } from './usage.js';
 export { splitNovel } from './novel.js';
 export { slotFor, shiftFrom } from './slot.js';
 export { addLink } from './compose.js';
-export { focusEvents, focusIds } from './focus.js';
+export { focusEvents, focusIds, focusTouched } from './focus.js';
 export { buildGraph, effectiveVis } from './graph.js';
 export { setVis, listVis } from './manager.js';
 export { fieldsOf } from './types.js';
@@ -22,3 +22,5 @@ export { addField, setAttr, setDisposable, addType, typeUsers } from './edit.js'
 export { reanchor, lineAt } from './anchor.js';
 export { withEntity, withoutEntity, withEmit, withoutEmit, setEmit } from './line.js';
 export { guess } from './guess.js';
+export { shapePoints } from './shape.js';
+export { PIPES, pipeEmit, pipeOf, inPipes, chains } from './connect.js';

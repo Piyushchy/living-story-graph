@@ -1,2 +1,4 @@
 /* States any node can have. The canvas reads these through readStyle(). */
 .is-mentioned { --alpha: 0.55; }
+/* a small presence: on the graph only while the story is at it, drawn lighter with a broken ring */
+.is-disposable { --alpha: 0.8; --dash: 4 3; }

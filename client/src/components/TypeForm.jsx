@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { lookOf, seedVars } from '../style/seedVars.js';
+import ShapeField from './ShapeField.jsx';
 
-const SHAPES = ['circle', 'square', 'diamond', 'hex', 'triangle'];
 const hex = (v, d) => (/^#[0-9a-f]{6}$/i.test(v ?? '') ? v : d);
 
 // "+ New type": name it, optionally base it on an existing type, set how it looks.
@@ -30,7 +30,7 @@ export default function TypeForm({ types, onCreate }) {
         </select>
       </div>
       <div className="form">
-        <select value={look.shape} onChange={set('shape')} aria-label="Shape">{SHAPES.map((s) => <option key={s}>{s}</option>)}</select>
+        <ShapeField value={look.shape} onChange={(shape) => setLook({ ...look, shape })} />
         <label className="tick">fill <input type="color" value={hex(look.fill, '#8b8fa3')} onChange={set('fill')} aria-label="Fill colour" /></label>
         <label className="tick">ring <input type="color" value={hex(look.ring, '#4a4e63')} onChange={set('ring')} aria-label="Ring colour" /></label>
         <label className="tick">size <input type="number" min="6" max="40" value={look.size} onChange={set('size')} aria-label="Size" style={{ width: 56 }} /></label>

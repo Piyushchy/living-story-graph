@@ -26,11 +26,13 @@ with sync_playwright() as p:
     # fix a hole: it was not hostile, and it happened at the inn
     card.get_by_label("Tone").select_option("neutral"); page.wait_for_timeout(200)
     check("tone can be changed in place", card.get_by_label("Tone").input_value() == "neutral")
-    card.get_by_role("button", name="＋ Where").click()
-    card.get_by_placeholder("a place…").fill("Inn"); page.wait_for_timeout(200)
-    create = card.get_by_role("button", name=re.compile("Create"))
+    card.get_by_role("button", name="＋ Connect").click()
+    form = card.locator(".cform")
+    form.get_by_role("button", name="Tom", exact=True).first.click()
+    form.get_by_placeholder("name…").fill("Inn"); page.wait_for_timeout(200)
+    create = form.get_by_role("button", name=re.compile("Create"))
     check("a place can be made right there", create.count() >= 1)
-    create.first.click(); card.get_by_role("button", name="Add", exact=True).click(); page.wait_for_timeout(300)
+    create.first.click(); form.get_by_role("button", name="Add", exact=True).click(); page.wait_for_timeout(300)
     check("the card now says where", "Inn" in card.inner_text(), card.inner_text()[:160])
     # the chapter is still editable: edit inside the linked words, link follows
     sel(s + 4, s + 4); page.keyboard.type(" loudly"); page.wait_for_timeout(300)

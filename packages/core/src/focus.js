@@ -1,5 +1,6 @@
 import { cmp, isPrimary } from './cursor.js';
 import { ancestors } from './tree.js';
+import { refsOf } from './kinds/registry.js';
 
 // Authored events that are "current":
 //   event mode   -> the event(s) at the cursor
@@ -24,4 +25,11 @@ export function focusIds(focused, { parentOf = {}, locatedAt = {} }) {
     }
   }
   return ids;
+}
+
+// Every id the focused events point at: their own entities and whatever their emits mention
+// (an event that puts a room inside a star touches the star too). `events` is the prepared list.
+export function focusTouched(events, focused) {
+  const hosts = new Set(focused.map((e) => e.id));
+  return new Set(events.filter((e) => !e.auto && hosts.has(e.from ?? e.id)).flatMap(refsOf));
 }

@@ -62,3 +62,17 @@ test('guess: a status word names who it is about; a tone verb needs two people',
   assert.equal(guess({ quote: 'Tom hugged the wall.', entities, types }).relation, null);
   assert.equal(guess({ quote: 'He died quietly.', entities, types }).status, null); // nobody to attach it to
 });
+
+test('guess: a run of "in X," phrases is a setting, small to large; lower case means a small presence', () => {
+  const quote = 'In a small room, in the center of a star, in solar system of little renown, a slightly chubby man was lying in bed with his feet up.';
+  const g = guess({ quote, entities: [{ id: 'chubby-man', name: 'chubby man', type: 'character' }], aliases: [{ entity: 'chubby-man', text: 'a slightly chubby man', from: [1, 1] }], types });
+  assert.deepEqual(g.chain, [
+    { name: 'Small room', disposable: true },
+    { name: 'Center of a star', disposable: true },
+    { name: 'Solar system of little renown', disposable: true },
+  ]);
+  assert.deepEqual(g.fresh, []); // the places are not people
+  assert.deepEqual(guess({ quote: 'Tom slept in bed, in the Old Inn, under a quilt.', entities, types }).chain?.map((c) => c.disposable), [true, false]);
+  assert.equal(guess({ quote: 'Tom lay in bed with a cold.', entities, types }).chain, null); // one "in" is not a setting
+  assert.deepEqual(guess({ quote: 'Tom sat in the Kitchen, in the cellar.', entities, types }).chain[0], { id: 'kitchen' }); // known places are found
+});

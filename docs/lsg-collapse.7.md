@@ -26,8 +26,8 @@ Example, Earth > USA > New York > Chelsea park > house > kitchen:
 
     Earth (pinned) ──⋯2── Chelsea park (current)
 
-Hidden ancestors that are not nodes at all (disposable ones) are skipped, not
-counted.
+Hidden ancestors that are not nodes at all (disposable ones that the current event
+does not touch) are skipped, not counted.
 
     −    on a node you opened: click to close it again. Closing a node also
          closes whatever was opened beneath it.

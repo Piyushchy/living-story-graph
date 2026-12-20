@@ -1,14 +1,17 @@
-// Node outlines. circle is the default; the rest are regular polygons [sides, rotation].
-const POLY = { square: [4, Math.PI / 4], diamond: [4, 0], hex: [6, 0], triangle: [3, -Math.PI / 2] };
+import { shapePoints } from '@core';
 
-export function shapePath(ctx, shape, x, y, r) {
+// Node outlines come from core's shapePoints (a name or a spec like star(5), see lsg-style(5)).
+// Not a shape -> a circle, so a typo in a type's CSS never makes a node vanish.
+const cache = new Map();
+const outline = (spec) => {
+  if (!cache.has(spec)) cache.set(spec, shapePoints(spec) ?? null);
+  return cache.get(spec);
+};
+
+export function shapePath(ctx, spec, x, y, r) {
   ctx.beginPath();
-  const poly = POLY[shape];
-  if (!poly) return ctx.arc(x, y, r, 0, Math.PI * 2);
-  const [sides, rot] = poly;
-  for (let i = 0; i < sides; i++) {
-    const a = rot + (i * 2 * Math.PI) / sides;
-    ctx[i ? 'lineTo' : 'moveTo'](x + r * Math.cos(a), y + r * Math.sin(a));
-  }
+  const pts = outline(spec);
+  if (!pts) return ctx.arc(x, y, r, 0, Math.PI * 2);
+  pts.forEach(([px, py], i) => ctx[i ? 'lineTo' : 'moveTo'](x + r * px, y + r * py));
   ctx.closePath();
 }

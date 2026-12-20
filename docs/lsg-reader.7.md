@@ -103,9 +103,25 @@ status, "inside", "located at"), as lsg-events(5) describes. No offsets are stor
 
 Picking entities: type a name; existing entities matching the name or any alias are
 listed, with `Create "name" as <type>`. Entities may share a name; pick by id, see
-lsg-identity(7). **disposable** entities appear in the event but never on the graph.
+lsg-identity(7). **disposable** entities are small presences (a king's subjects, "the center of a
+star"): on the graph while the current event touches them, drawn lighter with a broken
+ring, and gone as soon as the story moves on. They are never pinned.
 **appeared / mentioned** sets how the automatic first-seen event reads. A character or
 item is *at* a place, a place is *inside* a bigger one.
+
+## Joins
+
+Everything that joins two things in a line is one shape, *this* `in` / `friendly` /
+`neutral` / `hostile` *that* (`connect.js`). In a linked line, **＋ Connect** adds one:
+pick the two ends from the line's own chips or by name (a new name can be created right
+there, as disposable if you like). A row of `in` joins reads as a chain, and each `in ✕`
+cuts just that join:
+
+    Small room in ✕ Center of a star in ✕ Solar system of little renown
+
+Selecting "In a small room, in the center of a star, in solar system of little renown, a
+man was lying..." offers the whole setting as one suggestion: three places, joined, lower
+case meaning disposable.
 
 # MARKS
 
@@ -128,6 +144,8 @@ works; it just does not remember.
     packages/core/src/anchor.js     reanchor, lineAt: links follow edits
     packages/core/src/guess.js      guess: suggestions from selected words
     packages/core/src/line.js       withEntity, withEmit...: edit one line (pure)
+    packages/core/src/connect.js    pipeEmit, pipeOf, chains: joins between things
+    packages/core/src/shape.js      shapePoints: node outlines as data
     packages/core/src/novel.js      splitNovel
     packages/core/src/slot.js       slotFor, shiftFrom
     packages/core/src/quote.js      quoteAt, mentionedIn

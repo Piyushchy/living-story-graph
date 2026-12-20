@@ -1,7 +1,7 @@
 import { tagged } from '@core';
 
 // A chosen entity: its name, a remove button, and the choices that belong to it.
-//   new entity   -> a "disposable" tick (appears in the event, never kept on the graph)
+//   new entity   -> a "disposable" tick (a small presence: on the graph only while the story is at it)
 //   not yet seen -> "appeared" / "mentioned" for its first-seen event
 export default function PickChip({ pick, ctx, seen, onChange, onRemove, withHow = true, withDisposable = true }) {
   const e = pick.id ? ctx.entities.find((x) => x.id === pick.id) : null;
