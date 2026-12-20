@@ -30,7 +30,7 @@ shortest run of surrounding places no one else shares:
 
 For a place the context is its parents; for a character or item it is the place
 they are in, then that place's parents. The graph shows the hint under the name;
-the timeline, Visibility and Info panels append it in brackets.
+the timeline and the Details tile append it in brackets.
 Hints are worked out from the entities seen so far, so a twin that appears later
 does not change labels early in the story.
 

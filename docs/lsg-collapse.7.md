@@ -43,7 +43,7 @@ pinned or part of the current event.
     auto   only when the current event/chapter touches it, or you expand it
 
 The default comes from the type (`character: pin`, `location: auto`). Override
-per entity with a `vis` event. The **Visibility** panel adds one at the current
+per entity with a `vis` event. An entity's card (*Show on graph*), or *Show or hide things on the graph* when nothing is chosen, adds one at the current
 position, so a place that is vital now can be released later:
 
     pin Chelsea park at 1.5   ...   auto Chelsea park at 3.2

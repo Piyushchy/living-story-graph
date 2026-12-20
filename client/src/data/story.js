@@ -1,5 +1,5 @@
 // The only place the client learns where the story comes from.
-//   bundled: the sample story built into the page (works with no server).
+//   blank:   what a first-time visitor gets; bundled: a finished sample story to look around in.
 //   saved:   edits made offline, kept in this browser's localStorage.
 //   fetchStory: the same shape from the server; null when there is no server.
 // Chapters travel as documents ({ id, no, title, text }) in `chapterList`.
@@ -22,6 +22,9 @@ export function normalize(s) {
 
 export const chaptersOf = (story) => Object.fromEntries(story.chapterList.map((c) => [c.no, c.text]));
 
+// A new author starts here: the kinds of things (character, place…) but no story, and one empty chapter to type into.
+const blank = () => normalize({ types, entities: [], aliases: [], events: [], chapterList: [{ id: 'c-1', no: 1, title: 'Chapter 1', text: '' }] });
+
 const bundled = () => normalize({ types, entities, aliases, events, chapters: { 1: ch1 } });
 
 // browser storage can be missing or throw (private windows): never let it break the page
@@ -33,9 +36,10 @@ export const forgetStory = () => safe(() => localStorage.removeItem(KEY));
 
 export function loadStory() {
   const saved = safe(() => JSON.parse(localStorage.getItem(KEY) ?? 'null'), null);
-  return Array.isArray(saved?.events) && Array.isArray(saved?.chapterList) ? saved : bundled();
+  return Array.isArray(saved?.events) && Array.isArray(saved?.chapterList) ? saved : blank();
 }
 export const sampleStory = bundled;
+export const blankStory = blank;
 
 export async function fetchStory() {
   const r = await api('GET', '/story');

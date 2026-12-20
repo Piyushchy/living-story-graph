@@ -18,12 +18,13 @@ STATIC_DIR=../client/dist npm start
 ```
 
 Just the demo, no server: `SINGLE=1 npm --prefix client run build`, then open
-`client/dist/index.html`. It runs on the bundled sample and shows "Offline demo".
+`client/dist/index.html`. It starts on a blank chapter (with a one-click sample story) and keeps your work in the browser.
 
 ## Tests
 
 ```
-npm test        # 71 core tests + 23 server tests, no database needed
+npm test        # 82 core tests + 23 server tests, no database needed
+python3 e2e/author.py   # browser checks, see e2e/README.md
 ```
 
 ## Manual pages (`docs/`)
@@ -36,21 +37,19 @@ npm test        # 71 core tests + 23 server tests, no database needed
 
 ## Status
 
-- Done: core (events, first-seen, fork, aliases, collapse and close, focus,
-  visibility manager, located, duplicate-name labels, chapter renumbering, novel
-  splitting, line-to-event linking), Express API with in-memory and MongoDB stores,
-  animated canvas graph, timeline, **chapters tab** (paste or open a markdown novel,
-  split at headings, rename, edit, reorder, delete), **reader with select-to-link**
-  (character, location, item, organization, event, relationship, status; autofill
-  from names and aliases; disposable; appeared/mentioned; places), style editor,
-  visibility manager, Dockerfile and compose. Offline, edits are kept in the browser.
-- Also done: new types from the GUI (name, based on, look, downloadable CSS file), and
-  editing after the fact: entity name, type, disposable, fields (and adding
-  a field to a type), aliases with their from/to positions, event text, deleting entities
-  (refused while in use) and events.
-- Not yet: re-pointing an existing link to other words or other entities (delete it and
-  link again), editing the relations, statuses or places of an existing event, and
-  removing a field from a type.
+- Done: core (events, first-seen, fork, aliases, collapse and close, focus, visibility,
+  located, duplicate-name labels, chapter renumbering, novel splitting, line-to-event
+  linking, links that follow edits, guessing from selected words), Express API with
+  in-memory and MongoDB stores, animated canvas graph, Dockerfile and compose.
+- The screen is four resizable, maximisable tiles: **Text** (write straight into the
+  chapter, linked lines marked, chapter strip with import), **Graph**, **Details**
+  (always the thing you last touched: suggestions to confirm for selected words, a
+  linked line's card with everything editable, an entity's card, how to start) and
+  **Events**. A first visit opens a blank chapter; a sample story is one click away.
+- New types are made while linking, from the composer. Everything about a link (what
+  happens, who, where, relationship, status) is editable where you read it.
+- Not yet: re-pointing a link to other words (delete it and link again), removing a
+  field from a type, a layout for narrow (phone) screens.
 - Not verified here: the Docker image build, and the MongoDB store against a real
   MongoDB. Neither was available where this was written. What was checked instead:
   the compose file validates, every Dockerfile step was replayed in a clean directory
