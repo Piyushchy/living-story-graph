@@ -22,3 +22,4 @@ export { addField, setAttr, setDisposable, addType, typeUsers } from './edit.js'
 export { reanchor, lineAt } from './anchor.js';
 export { withEntity, withoutEntity, withEmit, withoutEmit, setEmit } from './line.js';
 export { guess } from './guess.js';
+export { shapePoints } from './shape.js';

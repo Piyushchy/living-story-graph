@@ -4,6 +4,7 @@ import { NODE_DEFAULTS } from '../graph/styled.js';
 import { varsCss } from '../style/varsCss.js';
 import TypeForm from './TypeForm.jsx';
 import Sure from './Sure.jsx';
+import ShapeField from './ShapeField.jsx';
 
 const SCOPES = ['', 'alive', 'dead', 'unconscious', 'mentioned'];
 const isColor = (v) => /^#[0-9a-f]{6}$/i.test(v ?? '');
@@ -55,7 +56,9 @@ export default function StyleEditor({ types, setVar, newType, removeType, only }
             <div key={k} className="line">
               <span><code>--{k}</code></span>
               {isColor(v) && <input type="color" value={v} onChange={(e) => setVar(type, scope, k, e.target.value)} />}
-              <input type="text" aria-label={k} value={own[k] ?? ''} placeholder={base[k]} onChange={(e) => setVar(type, scope, k, e.target.value)} />
+              {k === 'shape'
+                ? <ShapeField key={`${type}${scope}`} value={v} onChange={(shape) => setVar(type, scope, k, shape)} />
+                : <input type="text" aria-label={k} value={own[k] ?? ''} placeholder={base[k]} onChange={(e) => setVar(type, scope, k, e.target.value)} />}
               {k in own && <button onClick={() => setVar(type, scope, k, null)} aria-label={`Reset ${k}`}>↺</button>}
             </div>
           );
@@ -73,7 +76,7 @@ export default function StyleEditor({ types, setVar, newType, removeType, only }
         {type !== 'general' && <Sure ask="Delete this type?" aria-label="Delete type" onYes={() => { const why = removeType(type); setProblem(why ?? ''); if (!why) setType('character'); }}>Delete type</Sure>}
         {problem && <p className="problem" role="alert">{problem}</p>}
       </details>
-      <p className="muted">Any variable you add is read into the node's style (<code>style.vars</code>) for custom renderers. fill, ring, size, shape, alpha, glow and label are drawn by default.</p>
+      <p className="muted">Any variable you add is read into the node's style (<code>style.vars</code>) for custom renderers. fill, ring, size, shape, alpha, dash, glow and label are drawn by default.</p>
     </div>
   );
 }

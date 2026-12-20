@@ -23,9 +23,22 @@ Variables are scoped by class, so `--fill` on `.t-character` and `--fill` on
 # NODE VARIABLES
 
     --fill    colour             --ring   outline colour (status colour)
-    --size    radius, px         --shape  circle|square|diamond|hex|triangle
+    --size    radius, px         --shape  a name or a spec, see SHAPES
     --alpha   0..1               --glow   shadow blur, px
-    --label   text colour
+    --label   text colour        --dash   ring dash, e.g. `4 3` (0 = solid)
+
+# SHAPES
+
+    circle square diamond hex triangle pentagon octagon star cross
+    ngon(N)  ngon(N, ROT°)       regular polygon, 3..24 sides
+    star(N)  star(N, INNER)      N points, inner radius 0.2..0.9 (default 0.5)
+    poly(x y, x y, ...)          any outline, corners in -1..1, y grows downwards
+
+A shape is written in the type's own rule (`.t-crown{--shape:star(7, 0.4)}`), so a new
+shape needs nothing registered anywhere. Something that is not a shape is drawn as a circle.
+In the app: **+ New type**, or a type's *Look*, then *your own…* in the shape list (it
+shows a preview and says when the spec is not a shape). `shapePoints` in core does the
+parsing; the canvas only draws the points.
 
 # READY-MADE STATES
 
