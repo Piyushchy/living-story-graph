@@ -10,6 +10,11 @@ MERN: MongoDB, Express, React, Node. Small modules that pass plain data to each 
 docker compose up --build        # then open http://localhost:3001
 ```
 
+## [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/piyushchy/living-story-graph?utm_source=readme&utm_medium=badge)
+[![Architecture diagram of piyushchy/living-story-graph](https://gitdiagram.com/piyushchy/living-story-graph/diagram.png)](https://gitdiagram.com/piyushchy/living-story-graph?utm_source=readme&utm_medium=picture)
+<img width="5096" height="6432" alt="piyushchy-living-story-graph-diagram" src="https://github.com/user-attachments/assets/c236a05a-313d-47d3-bb74-a19ba5882a03" />
+
+
 ## GitHub Pages
 
 The `main` branch deploys automatically to
@@ -71,4 +76,13 @@ python3 e2e/author.py   # browser checks, see e2e/README.md
 - I have tried to follow modularity principles in hopes later we can have pipes to make searches and external plugin easy to make (e.g we could have a search made FROM:lex(character) Type:Relationship Status:Friedly so filter will becomes easier and could be reused to makes many combinations in cli
 - Optimize for phones (Make it graph only events could be traverse could be handled by volume keys)
 - get real world feedback from authors about the learning curve they face while using the tool and how could it be improved
+
+## Stack 
+![MERN Stack](https://img.shields.io/badge/MERN-Stack-3FA037?style=for-the-badge&logo=mongodb&logoColor=white)![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
+
+
+
   
