@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { displayName, label, tagged } from '@core';
 import { useStory } from './state/useStory.js';
 import { varsCss } from './style/varsCss.js';
+import Tiles from './layout/Tiles.jsx';
+import { LAYOUT } from './layout/layout.js';
 import GraphCanvas from './components/GraphCanvas.jsx';
 import Controls from './components/Controls.jsx';
 import Timeline from './components/Timeline.jsx';
@@ -11,11 +13,11 @@ import VisManager from './components/VisManager.jsx';
 import StyleEditor from './components/StyleEditor.jsx';
 import Info from './components/Info.jsx';
 
-const TABS = ['Timeline', 'Reader', 'Chapters', 'Info', 'Visibility', 'Style'];
+const TABS = ['Info', 'Chapters', 'Visibility', 'Style'];
 
 export default function App() {
   const s = useStory();
-  const [tab, setTab] = useState('Timeline');
+  const [tab, setTab] = useState('Info');
   const [selected, setSelected] = useState(null);
 
   const byId = useMemo(() => Object.fromEntries(s.story.entities.map((e) => [e.id, e])), [s.story.entities]);
@@ -31,6 +33,37 @@ export default function App() {
   // what the reader's pickers need: every entity (disposable too), their aliases, names with hints, prepared events
   const ctx = { entities: s.story.entities, aliases: s.story.aliases, types: s.story.types, names: s.names, events: s.events };
 
+  const graph = (
+    <div className="stage">
+      <GraphCanvas graph={s.graph} types={s.story.types} css={css} selected={selected} onSelect={setSelected} onExpand={s.expand} onCollapse={s.collapse} />
+      <div className="caption">
+        {s.mode === 'event' ? (current ? <><b>{label(current.at)}</b> {current.text}</> : 'Before the story') : <>Chapter {s.cursor[0] || '–'} so far</>}
+        <small>{s.graph.nodes.length} on the graph · highlighted = in this {s.mode}</small>
+      </div>
+      {s.openCount > 0 && <button className="float" onClick={s.collapseAll}>Collapse all</button>}
+      <div className="hint">drag to move · scroll to zoom · click ⋯ or +n to open, − to close</div>
+    </div>
+  );
+
+  const details = (
+    <>
+      <nav className="tabs">{TABS.map((t) => <button key={t} className={t === tab ? 'on' : ''} onClick={() => setTab(t)}>{t}</button>)}</nav>
+      <div className="pane">
+        {tab === 'Chapters' && <Chapters list={s.story.chapterList} events={s.events} onAdd={s.addChapters} onEdit={s.editChapter} onMove={s.moveChap} onRemove={s.removeChap} onRead={(no) => s.go([no, 1])} />}
+        {tab === 'Info' && <Info entity={byId[selected]} ctx={ctx} aliases={s.story.aliases} cursor={s.cursor} onPick={setSelected} edit={{ entity: s.editEntity, alias: s.putAlias, newAlias: s.newAlias, removeAlias: s.removeAlias, field: s.addTypeField, remove: s.deleteEntity }} types={s.story.types} name={node?.name ?? byId[selected]?.name} hint={s.graph.labels.get(selected)?.hint} status={node?.status} place={place && nameAt(place, s.cursor)} />}
+        {tab === 'Visibility' && <VisManager rows={s.vis.map((r) => ({ ...r, name: tagged(s.graph.labels.get(r.id) ?? r) }))} cursorLabel={label(s.cursor)} onSet={s.pin} />}
+        {tab === 'Style' && <StyleEditor types={s.story.types} setVar={s.setVar} newType={s.newType} removeType={s.removeType} />}
+      </div>
+    </>
+  );
+
+  const panes = {
+    text: { title: 'Text', node: <div className="pane flex"><Reader chapterList={s.story.chapterList} chapters={s.chapters} events={s.events} focused={s.focused} cursor={s.cursor} go={s.go} ctx={ctx} onLink={s.link} /></div> },
+    graph: { title: 'Graph', node: graph },
+    inspector: { title: 'Details', node: details },
+    events: { title: 'Events', node: <div className="pane"><Timeline events={s.events} cursor={s.cursor} mode={s.mode} go={s.go} nameAt={nameAt} onDelete={s.unlink} onEdit={s.editEvent} /></div> },
+  };
+
   return (
     <div className="app">
       <style>{css}</style>
@@ -42,28 +75,7 @@ export default function App() {
         </span>
         {s.sync === 'offline' && s.saved && <button className="reset" onClick={s.resetDemo} title="Forget the edits kept in this browser and go back to the sample story">Reset demo data</button>}
       </header>
-
-      <main className="stage">
-        <GraphCanvas graph={s.graph} types={s.story.types} css={css} selected={selected} onSelect={setSelected} onExpand={s.expand} onCollapse={s.collapse} />
-        <div className="caption">
-          {s.mode === 'event' ? (current ? <><b>{label(current.at)}</b> {current.text}</> : 'Before the story') : <>Chapter {s.cursor[0] || '–'} so far</>}
-          <small>{s.graph.nodes.length} on the graph · highlighted = in this {s.mode}</small>
-        </div>
-        {s.openCount > 0 && <button className="float" onClick={s.collapseAll}>Collapse all</button>}
-        <div className="hint">drag to move · scroll to zoom · click ⋯ or +n to open, − to close</div>
-      </main>
-
-      <aside className="side">
-        <nav className="tabs">{TABS.map((t) => <button key={t} className={t === tab ? 'on' : ''} onClick={() => setTab(t)}>{t}</button>)}</nav>
-        <div className={`pane${tab === 'Reader' ? ' flex' : ''}`}>
-          {tab === 'Timeline' && <Timeline events={s.events} cursor={s.cursor} mode={s.mode} go={s.go} nameAt={nameAt} onDelete={s.unlink} onEdit={s.editEvent} />}
-          {tab === 'Reader' && <Reader chapterList={s.story.chapterList} chapters={s.chapters} events={s.events} focused={s.focused} cursor={s.cursor} go={s.go} ctx={ctx} onLink={s.link} />}
-          {tab === 'Chapters' && <Chapters list={s.story.chapterList} events={s.events} onAdd={s.addChapters} onEdit={s.editChapter} onMove={s.moveChap} onRemove={s.removeChap} onRead={(no) => { s.go([no, 1]); setTab('Reader'); }} />}
-          {tab === 'Info' && <Info entity={byId[selected]} ctx={ctx} aliases={s.story.aliases} cursor={s.cursor} onPick={setSelected} edit={{ entity: s.editEntity, alias: s.putAlias, newAlias: s.newAlias, removeAlias: s.removeAlias, field: s.addTypeField, remove: s.deleteEntity }} types={s.story.types} name={node?.name ?? byId[selected]?.name} hint={s.graph.labels.get(selected)?.hint} status={node?.status} place={place && nameAt(place, s.cursor)} />}
-          {tab === 'Visibility' && <VisManager rows={s.vis.map((r) => ({ ...r, name: tagged(s.graph.labels.get(r.id) ?? r) }))} cursorLabel={label(s.cursor)} onSet={s.pin} />}
-          {tab === 'Style' && <StyleEditor types={s.story.types} setVar={s.setVar} newType={s.newType} removeType={s.removeType} />}
-        </div>
-      </aside>
+      <div className="workspace"><Tiles layout={LAYOUT} panes={panes} /></div>
     </div>
   );
 }
