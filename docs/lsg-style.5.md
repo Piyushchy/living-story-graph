@@ -58,7 +58,7 @@ shape, alpha, glow and label are drawn by default.
 
 # A NEW TYPE
 
-In the **Style** tab press **+ New type**: give it a name (Alien), optionally a type
+While linking a line, press **+ New type** among the kinds (or find it under *How each kind looks* in the Details tile when nothing is chosen): give it a name (Alien), optionally a type
 to be based on, and a look (shape, fill, ring, size). Based on a type, the form starts
 from that type's current look, and the new type also gets that type's state colours
 (alive / dead / unconscious) so they do not have to be made again. It also inherits the
@@ -67,7 +67,7 @@ base type's fields and default state. The type gets its own rule and nothing els
     .t-alien{--fill:#33cc33;--ring:#4a4e63;--size:14;--shape:hex}
     .t-alien.is-dead{--fill:#4a3a3f;--ring:#e5484d}
 
-It is saved in the database (types collection) and applies at once; the reader's panel
+It is saved in the database (types collection) and applies at once; the composer
 gets an **Alien** button, the entity editor offers it as a type.
 
 **CSS file for this type** (under the variables) shows the same rules as a file and
