@@ -91,3 +91,9 @@ button.danger { background: #7a2631; border-color: #c4485a; color: #fff; }
 .shapefield input { min-width: 180px; flex: 1; }
 .shapeprev { flex: none; fill: var(--accent); stroke: var(--muted); stroke-width: 0.12; }
 .shapeprev circle { fill: none; }
+
+/* "in" chains: Tom in Kitchen in House */
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.pipe { padding: 1px 7px; border-radius: 999px; font-size: 11px; color: var(--muted); border: 1px dashed var(--line); background: transparent; }
+.pipe:hover { color: #fff; border-color: #e5484d; background: #e5484d; }
+.cform .chipsrow { margin-top: 4px; }

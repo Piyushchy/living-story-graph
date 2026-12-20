@@ -1,7 +1,8 @@
-import { label, tagged, withEntity, withoutEmit, withoutEntity } from '@core';
+import { label, tagged, withEntity, withoutEmit, withoutEntity, inPipes, chains } from '@core';
 import EntityPicker from '../compose/EntityPicker.jsx';
 import Sure from '../Sure.jsx';
 import Says from './Says.jsx';
+import Chain from './Chain.jsx';
 import AddSays from './AddSays.jsx';
 
 // What is already attached to a linked line, all editable in place: what happens, who is in it,
@@ -9,6 +10,9 @@ import AddSays from './AddSays.jsx';
 export default function LineCard({ ev, ctx, s, onOpen }) {
   const nm = (id) => tagged(ctx.names.get(id)) || ctx.entities.find((e) => e.id === id)?.name || id;
   const put = s.putEvent;
+  const paths = chains(inPipes(ev.emits)); // places and "in" joins read as chains
+  const inChain = new Set(paths.flat().map((p) => p.i));
+  const rest = (ev.emits ?? []).map((x, i) => [x, i]).filter(([, i]) => !inChain.has(i));
   return (
     <section className="card" aria-label="This line">
       <header className="cardhead">
@@ -35,9 +39,10 @@ export default function LineCard({ ev, ctx, s, onOpen }) {
       </div>
 
       <div className="field"><span className="lab">This line says</span>
-        {(ev.emits ?? []).map((x, i) => <Says key={i} emit={x} i={i} ev={ev} nm={nm} put={put} onRemove={() => put(withoutEmit(ev, i))} />)}
+        {paths.map((path) => <Chain key={path[0].i} path={path} nm={nm} onOpen={onOpen} onCut={(i) => put(withoutEmit(ev, i))} />)}
+        {rest.map(([x, i]) => <Says key={i} emit={x} i={i} ev={ev} nm={nm} put={put} onRemove={() => put(withoutEmit(ev, i))} />)}
         {!(ev.emits ?? []).length && <span className="muted">Nothing about places, relationships or status yet.</span>}
-        <AddSays ev={ev} ctx={ctx} s={s} put={put} />
+        <AddSays ev={ev} ctx={ctx} s={s} put={put} nm={nm} />
       </div>
     </section>
   );
