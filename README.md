@@ -57,3 +57,12 @@ npm test        # 71 core tests + 23 server tests, no database needed
   (lockfile install, client build, runtime start, full browser test against it), and
   the store tests pass on the in-memory store. Run `MONGO_URL=... npm --prefix server test`
   to run the same tests against your MongoDB.
+
+## To improve 
+  
+- Add a node graph based linker to divine relationships
+- Add obsidian compatible auto formatting
+- I have tried to follow modularity principles in hopes later we can have pipes to make searches and external plugin easy to make (e.g we could have a search made FROM:lex(character) Type:Relationship Status:Friedly so filter will becomes easier and could be reused to makes many combinations in cli
+- Optimize for phones (Make it graph only events could be traverse could be handled by volume keys)
+- get real world feedback from authors about the learning curve they face while using the tool and how could it be improved
+  
