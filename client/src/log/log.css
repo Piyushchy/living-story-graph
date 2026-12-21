@@ -1,0 +1,48 @@
+.journal { flex:1; overflow:auto; background:#191b23; padding:0 18px 22px; color:#e4e5ee; font-size:13px; container-type:inline-size }
+.journal input,.journal select { background:#11141c; border:1px solid #383e50; padding:8px; max-width:100% }
+.journal button { background:#282c39; border-color:#393e4e; color:#c9cee0 }
+.journal .primary { background:#b7a7ff; color:#181527; font-weight:650; margin-left:auto }
+.journal :is(.find,.filters,.chips,.choices,.change,header,.counts,.detail) { display:flex; gap:7px; align-items:center; flex-wrap:wrap }
+.journal .find,.eventEdit>header { position:sticky; top:0; background:#191b23; padding:12px 0; z-index:1 }
+.journal .find input { flex:1; font-size:14px; padding:10px 12px }
+.journal .filters button,.journal .chips button { border-radius:20px; font-size:12px }
+.journal .choices,.journal .chips { margin-top:8px }
+.journal .choices { padding:10px; background:#242833; max-height:140px; overflow:auto }
+.journal .choices input { width:75px }
+.journal .chips button,.journal [aria-pressed=true] { background:#363052; color:#d5c9ff }
+.journal .counts { color:#abb2c6; padding:12px 0; font-size:12px }
+.journal article { display:grid; grid-template-columns:auto 1fr auto; align-items:start; gap:12px; padding:13px 8px; border-top:1px solid #303442; overflow-wrap:anywhere }
+.journal article.now { background:#25243a; border-left:3px solid #b7a7ff }
+.journal article b { font-weight:550 }
+.journal .stamp,.journal .detail button,.journal .counts button { border:none; background:none; color:#b8abff; padding:0 }
+.journal .detail { margin-top:6px; color:#b1b9ca }
+.journal .detail span { background:#292f3b; padding:2px 7px; border-radius:4px; font-size:12px }
+.journal strong { color:#9be1d0 }
+.journal small { color:#a6aec2; font-size:12px }
+.eventEdit>input,.addWho input { width:100% }
+.journal blockquote { margin:4px 0 10px; padding-left:12px; border-left:2px solid #8077ae; color:#bec4d4; max-height:72px; overflow:auto }
+.participant { background:#222632; border:1px solid #36394a; border-radius:10px; margin:12px 0; padding:12px }
+.participant header { margin-bottom:10px }
+.participant header select { margin-left:auto }
+.change { margin:7px 0 }
+.change input,.change select { flex:1; min-width:85px }
+.subchange { margin-left:15px; padding-left:10px; border-left:2px solid #8374ba }
+.addWho { display:grid; gap:6px; margin:12px 0 }
+.roles { padding:8px; margin:8px 0 12px; border-radius:7px; background:#191d27 }
+.roles.unknown,.journal .unknown { background:#3c3021; border-left:3px solid #ffc36a }
+.roles.temporary,.journal .temporary { background:#22232c; border:1px dashed #a6a8b3 }
+.roleline { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:4px }
+.roleline button { font-size:12px; padding:4px 7px }
+.roleline button:disabled { opacity:1 }
+.journal .choices input[type=search] { flex:1 0 100%; width:100% }
+.journal .choices button { text-align:left }
+.journal .detail small { padding:3px }
+.journal .counts { gap:10px }
+.branch { display:inline-flex; gap:4px; margin:3px 6px 5px 0 }
+.subchange .branch button,.change+.branch button { background:none; padding:3px 6px; border:0; color:#baaaff }
+.journal .subchange { margin-bottom:7px; padding:4px 0 4px 12px }
+.journal .change+.branch { margin-left:10px }
+.factTree,.factTree details div { display:flex; gap:6px; flex-wrap:wrap; align-items:start }
+.factTree details div { margin:5px 0 0 6px; padding-left:10px; border-left:1px solid #75719f }
+.factTree summary { cursor:pointer; color:#cdc3ff }
+.journal .detail { align-items:baseline }

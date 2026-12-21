@@ -1,0 +1,69 @@
+.graphBar { position:absolute; right:12px; top:10px; display:flex; flex-direction:column; gap:6px; font-size:12px }
+.stage .caption { right:215px; max-height:62px; overflow:hidden }
+.stage .caption small { font-size:11px }
+.legend { color:#b4b5ce; font-size:12px; padding:3px 0 }
+.hl-back mark.draft,.hl-input::selection { background:#366c69 }
+.hl-back mark.draft { outline:1px solid #74d1bd }
+.journal .selection { border-left:3px solid #74d1bd; padding:10px 14px; margin:10px 0; background:#203437; border-radius:4px }
+.journal .selection b { color:#9ceadb }
+.journal .selection blockquote { font:16px/1.5 Georgia,serif; border:0; color:white; padding:0; max-height:100px }
+.selection>div { margin-top:9px; text-align:right }
+.journal .summary { background:none; border:none; text-align:left; display:flex; gap:10px; align-items:baseline; min-width:0; justify-content:space-between; padding:3px }
+.summary span,.summary small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.summary small { max-width:36%; flex-shrink:0 }
+.summary span { color:#eeeef8 }
+.journal article { grid-template-columns:auto minmax(0,1fr) auto; padding:8px; gap:7px; align-items:baseline }
+.journal .evidence { grid-column:2/-1; padding:6px 0; min-width:0 }
+.journal .evidence .detail { padding:5px; background:#222632 }
+.journal .detail>button:last-child { margin-left:auto; font-size:11px }
+.journal .stamp { font-variant-numeric:tabular-nums; min-width:42px }
+.journal .chapterResult { display:flex; justify-content:space-between; width:100%; padding:11px; border:none; border-top:1px solid #363947; border-radius:0; background:transparent }
+.journal .chapterResult:hover,.journal article:hover { background:#282a36 }
+.chapterResult span { color:#adabc9 }
+.paging { margin-left:auto; display:flex; align-items:center; gap:5px }
+.journal .paging input { width:65px; padding:3px }
+.journal .paging button { font-size:18px; padding:1px 7px }
+.titleLabel { display:block; font-weight:600; margin:10px 0 6px }
+.addWho { margin:15px 0 }
+.previewRow { display:grid; gap:5px; padding:10px; background:#25243a; border-left:3px solid #ab9fff }
+.participant summary { cursor:pointer; color:#abaac6; margin:8px 0 }
+.journal .entrySearch { flex:1 1 160px; display:grid; gap:5px; margin:7px 0 }
+.entrySearch input { width:100% }
+.entrySearch>button { text-align:left }
+.participant header button { margin-left:auto }
+.presence,.branch { align-items:center; gap:8px; flex-wrap:wrap }
+.presence { display:flex; justify-content:space-between; padding:6px 0; border-block:1px solid #404453 }
+.journal .branch small { color:#a6cfc8; overflow-wrap:anywhere }
+.journal .subchange { margin-left:clamp(4px,1vw,14px); border-color:#71b6ac }
+.snapshot { padding:10px 12px; margin-top:10px; border-left:3px solid #8ddfcf; background:#20252e; max-height:190px; overflow:auto }
+.snapshot header>b { font-size:12px; color:#a4b4c8; margin-right:4px }
+.snapshot .values { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; margin-top:7px; font-size:12px }
+.snapshot .values :is(span,button) { border:0; padding:5px 7px; border-radius:4px; background:#151b25; color:#b4bfd3; overflow-wrap:anywhere }
+.snapshot .values button:hover { background:#373c51 }
+.snapshot .values strong { margin-inline:3px }
+.snapshot .values small { color:#9e9fbb }
+.journal article.now .summary span { font-weight:650; color:#fff }
+.contact,.questEdit fieldset { padding:10px; border:1px solid #41485b; margin:8px 0; border-radius:8px; min-width:0 }
+.contact label { display:flex; align-items:center; gap:10px; margin-top:8px; flex-wrap:wrap }
+.contact button { margin-right:6px }
+.questEdit legend { color:#a1e1d1 }
+.duration { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0; align-items:center }
+.duration label { display:flex; align-items:center; gap:8px }
+.duration small { flex-basis:100% }
+.ongoing { margin:10px 0 0; padding:8px 12px; background:#1d2c31; border-left:3px solid #73d7bf; max-height:165px; overflow:auto }
+.ongoing header { color:#93e4ce; font-weight:600; margin-bottom:4px }
+.ongoing>div { display:flex; gap:6px; align-items:center; flex-wrap:wrap; padding:3px 0 }
+.ongoing button { font-size:12px; padding:4px 7px }
+.ongoing .origin { flex:1 1 150px; background:none; color:#e5faf7; text-align:left; border:none; padding-left:0 }
+.ongoing small { margin-right:5px }
+.snapshot:has(.cloneGroup) {max-height:290px}
+.cloneGroup {padding:10px 0 4px;color:#d4b9ff}
+.cloneGroup>div {display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.cloneGroup button {display:grid;gap:4px;text-align:left;padding:8px 12px;flex:1 1 130px}
+.cloneGroup button[aria-pressed=true] {border-color:#b995ff}
+.cloneGroup button small {color:#d4b9ff}
+.cloneGroup button strong {color:#fff;font-size:14px}
+.cloneGroup button span {font-size:12px}
+.rowActions {display:flex;gap:4px}
+.rowActions button:first-child {color:#cbc4ff}
+.rowActions button:nth-child(2):not(:last-child) {color:#ffda83}
