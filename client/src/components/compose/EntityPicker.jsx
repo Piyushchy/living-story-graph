@@ -20,6 +20,7 @@ export default function EntityPicker({ ctx, onPick, type, makeAs, initial = '', 
   const enter = (e) => {
     if (e.key !== 'Enter') return;
     e.preventDefault();
+    if (hits.length > 1 || hits.some((h) => ctx.aliases.some((a) => a.entity === h.id && a.text.toLowerCase() === q))) return;
     if (hits[0]?.name.toLowerCase() === q) onPick({ id: hits[0].id }); else create();
   };
 

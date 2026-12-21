@@ -24,7 +24,7 @@ function End({ label, value, onChange, ev, ctx, nm, type }) {
 // that is already linked. Each one is an event on this line, so the
 // chapter it was learned in is on record. Every join is the same shape, from --pipe--> to, so
 // "in a room, in a star, in a system" is three joins.
-export default function AddSays({ ev, ctx, s, put, nm }) {
+export default function AddSays({ ev, ctx, s, put, nm, subject }) {
   const [mode, setMode] = useState(null);
   const [a, setA] = useState(null);
   const [b, setB] = useState(null);
@@ -52,7 +52,7 @@ export default function AddSays({ ev, ctx, s, put, nm }) {
   const states = [...new Set(['alive', 'dead', ...ctx.events.filter((e) => e.kind === 'status').map((e) => e.set?.state)])].filter(Boolean);
   const names = a ? factNames(ctx.events, ctx.entities, ctx.types, typeOf(a)) : [];
   // a line with one person in it: it is about them, no need to say so
-  const open = (k, p) => { done(); if (mode !== k || preset !== p) { setMode(k); setPreset(p ?? ''); if (k !== 'connect' && ev.entities?.length === 1) setA({ id: ev.entities[0] }); } };
+  const open = (k, p) => { done(); if (mode !== k || preset !== p) { setMode(k); setPreset(p ?? ''); if (subject) setA({ id: subject }); else if (k !== 'connect' && ev.entities?.length === 1) setA({ id: ev.entities[0] }); } };
 
   return (
     <div className="addsays">

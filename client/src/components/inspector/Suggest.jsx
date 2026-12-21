@@ -1,10 +1,11 @@
+import { shortcut } from '../compose/templates.js';
 import { useMemo } from 'react';
 import { guess } from '@core';
 
 // Guess-then-confirm: from the selected words, offer ready-made links. One click makes one.
 // Anything it cannot tell is left to the manual kinds below.
 export default function Suggest({ quote, before, ctx, onCommit }) {
-  const g = useMemo(() => guess({ quote, before, entities: ctx.entities, aliases: ctx.aliases, types: ctx.types }), [quote, before, ctx.entities, ctx.aliases, ctx.types]);
+  const g = useMemo(() => guess({ quote: /^in .+, in /i.test(quote) ? quote + '.' : quote, before, entities: ctx.entities, aliases: ctx.aliases, types: ctx.types }), [quote, before, ctx.entities, ctx.aliases, ctx.types]);
   const nameOf = (r) => r.name ?? ctx.entities.find((e) => e.id === r.id)?.name;
   const pick = (r) => (r.id ? { id: r.id } : { new: { name: r.name, type: g.fresh.find((f) => f.name === r.name)?.type ?? 'character' } });
   const single = !g.chain && g.place; // with a whole setting, the setting option says where
@@ -30,6 +31,8 @@ export default function Suggest({ quote, before, ctx, onCommit }) {
   if (g.order.length && !g.chain) options.push([`Event with ${g.order.map(nameOf).join(', ')}${where}`, 'event', { kind: 'event', text: '', picks: g.order.map(pick), ...(place && { place }) }]);
   for (const f of g.fresh) options.push([`${f.name} is a new ${ctx.types[f.type]?.name?.toLowerCase() ?? f.type}`, 'entity', { kind: 'entity', picks: [{ new: { name: f.name, type: f.type } }], ...(place && { place }) }]);
   if (single?.name && !g.order.length) options.push([`${g.place.name} is a new place`, 'entity', { kind: 'entity', picks: [{ new: { name: single.name, type: 'location' } }] }]);
+  const template = shortcut(quote, ctx.entities);
+  if (template) options.splice(0, options.length, template);
   if (!options.length) return null;
 
   return (
