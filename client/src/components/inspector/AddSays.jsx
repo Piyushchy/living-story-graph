@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { withEmit, pipeEmit, factNames, PIPES } from '@core';
 import PickField from '../compose/PickField.jsx';
 
+// [button, form, the fact's name when the button fixes it]
+const ADD = [['Fact', 'fact', ''], ['Definition', 'fact', 'Definition'], ['Link', 'fact', 'Link'], ['Connect', 'connect'], ['Status change', 'status']];
 const SAYS = { in: 'is in', friendly: 'is friendly to', neutral: 'is neutral to', hostile: 'is hostile to' };
 
 // One end of a join: the things already in the line as one-click chips, or anything else by name
@@ -17,8 +19,9 @@ function End({ label, value, onChange, ev, ctx, nm, type }) {
   );
 }
 
-// "＋ Fact" (age, eyes… learned on this line), "＋ Connect" (one thing in or towards another) and
-// "＋ Status change" for a line that is already linked. Each one is an event on this line, so the
+// "＋ Fact" (age, eyes… learned on this line), "＋ Definition" and "＋ Link" (a fact named so, with room to
+// write / a web address), "＋ Connect" (one thing in or towards another) and "＋ Status change" for a line
+// that is already linked. Each one is an event on this line, so the
 // chapter it was learned in is on record. Every join is the same shape, from --pipe--> to, so
 // "in a room, in a star, in a system" is three joins.
 export default function AddSays({ ev, ctx, s, put, nm }) {
@@ -27,9 +30,10 @@ export default function AddSays({ ev, ctx, s, put, nm }) {
   const [b, setB] = useState(null);
   const [pipe, setPipe] = useState('in');
   const [state, setState] = useState('');
+  const [preset, setPreset] = useState(''); // 'Definition' | 'Link' | '' (a fact the author names)
   const [field, setField] = useState('');
   const [value, setValue] = useState('');
-  const done = () => { setMode(null); setA(null); setB(null); setPipe('in'); setState(''); setField(''); setValue(''); };
+  const done = () => { setMode(null); setA(null); setB(null); setPipe('in'); setState(''); setPreset(''); setField(''); setValue(''); };
   const typeOf = (p) => p.new?.type ?? ctx.entities.find((e) => e.id === p.id)?.type;
 
   const submit = () => {
@@ -37,23 +41,24 @@ export default function AddSays({ ev, ctx, s, put, nm }) {
       const fromType = typeOf(a);
       put(withEmit(ev, pipeEmit({ from: s.entityFor(a), pipe, to: s.entityFor(b) }, () => fromType)));
     } else if (mode === 'fact') {
-      put(withEmit(ev, { kind: 'fact', entity: s.entityFor(a), field: field.trim(), value: value.trim() }));
+      const v = value.trim();
+      put(withEmit(ev, { kind: 'fact', entity: s.entityFor(a), field: preset || field.trim(), value: preset === 'Link' && !/^https?:\/\//i.test(v) ? `https://${v}` : v }));
     } else if (mode === 'status') {
       put(withEmit(ev, { kind: 'status', entity: s.entityFor(a), set: { state: state.trim() } }));
     }
     done();
   };
-  const ok = { connect: a && b, fact: a && field.trim() && value.trim(), status: a && state.trim() }[mode];
+  const ok = { connect: a && b, fact: a && (preset || field.trim()) && value.trim(), status: a && state.trim() }[mode];
   const states = [...new Set(['alive', 'dead', ...ctx.events.filter((e) => e.kind === 'status').map((e) => e.set?.state)])].filter(Boolean);
   const names = a ? factNames(ctx.events, ctx.entities, ctx.types, typeOf(a)) : [];
   // a line with one person in it: it is about them, no need to say so
-  const open = (k) => { done(); if (mode !== k) { setMode(k); if (k !== 'connect' && ev.entities?.length === 1) setA({ id: ev.entities[0] }); } };
+  const open = (k, p) => { done(); if (mode !== k || preset !== p) { setMode(k); setPreset(p ?? ''); if (k !== 'connect' && ev.entities?.length === 1) setA({ id: ev.entities[0] }); } };
 
   return (
     <div className="addsays">
       <div className="kinds" role="group" aria-label="Add to this line">
-        {[['fact', 'Fact'], ['connect', 'Connect'], ['status', 'Status change']].map(([k, l]) => (
-          <button key={k} type="button" className={mode === k ? 'on' : ''} onClick={() => open(k)}>＋ {l}</button>
+        {ADD.map(([l, k, p]) => (
+          <button key={l} type="button" className={mode === k && preset === (p ?? '') ? 'on' : ''} onClick={() => open(k, p)}>＋ {l}</button>
         ))}
       </div>
       {mode && (
@@ -65,9 +70,10 @@ export default function AddSays({ ev, ctx, s, put, nm }) {
           </>}
           {mode === 'fact' && <>
             <End label="About" value={a} onChange={setA} ev={ev} ctx={ctx} nm={nm} />
-            <input className="wide" list="facts" value={field} onChange={(e) => setField(e.target.value)} placeholder="What is said (age, eyes, job…)" aria-label="What is said" />
+            {!preset && <input className="wide" list="facts" value={field} onChange={(e) => setField(e.target.value)} placeholder="What is said (age, eyes, job…)" aria-label="What is said" />}
             <datalist id="facts">{names.map((n) => <option key={n} value={n} />)}</datalist>
-            <input className="wide" value={value} onChange={(e) => setValue(e.target.value)} placeholder="Value (12, green, baker…)" aria-label="Value" />
+            <textarea className="wide" rows={preset === 'Definition' ? 3 : 1} value={value} onChange={(e) => setValue(e.target.value)} aria-label={preset || 'Value'}
+              placeholder={{ Definition: 'What it is, in your own words…', Link: 'https://…' }[preset] ?? 'Value (12, green, baker…)'} />
           </>}
           {mode === 'status' && <>
             <End label="Who/what" value={a} onChange={setA} ev={ev} ctx={ctx} nm={nm} />

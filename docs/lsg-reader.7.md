@@ -58,6 +58,12 @@ their headings and can be renamed afterwards):
 Text before the first heading becomes its own chapter. With no headings, the whole
 paste is one chapter. Line endings are normalised to `\n`.
 
+# THE TILES
+
+Every tile has **⤢** (maximise). Every tile except the graph also has **⇄**: it swaps
+places with the graph, so the Details tile (a long definition, a list of facts) can take
+the big area and the graph the small one. The tiles are data (`client/src/layout/layout.js`).
+
 # THE DETAILS TILE
 
 It always shows the thing you last touched:
@@ -77,15 +83,26 @@ opens so you can fix what the guess got wrong. Guessing is plain English heurist
     Tom is unconscious       a status word (died, woke, fainted...) and who it is about
     Event with Tom, Mira     the names, and the place after "in the ..."
     Tom is a new character   a capitalised name the story has not seen
+    Lex: age = 23            a "Label: value" line (status panels, sheets): a fact about
+                             the person named last just above the line
 
-Names and aliases the story already knows are recognised first.
+A new name is typed by its last word when the story has that type: Inn, Hall, Room ->
+location; Panel, Sword, Ring -> item; Guild, Sect, Company -> organization; else
+character. Names and aliases the story already knows are recognised first.
+
+A "Label: value" line is never offered as new characters. If nobody is named above it,
+the question becomes "Whose age is it?"; the answer links the line and records the fact
+in one step. The "who or what" box is only pre-filled with words shaped like a name
+(up to 4 words, no colon or comma), never with a sentence.
 
 ## A linked line's card
 
 Everything attached to the line, editable in place: who and what is in it (add or
 remove; each one is **appeared** or **mentioned**, appeared by default, one click to
-switch), what it says (**＋ Fact**, **＋ Connect**, **＋ Status change**: facts, places,
-relationships with tone and label, status changes) and what happens. A line with one
+switch), what it says (**＋ Fact**, **＋ Definition**, **＋ Link**, **＋ Connect**,
+**＋ Status change**: facts, places, relationships with tone and label, status changes) and
+what happens. A Definition is a fact named Definition with room to write; a Link is a fact
+named Link whose value is a web address, shown as a link that opens in a new tab. A line with one
 person in it needs no "who" when you add a fact. Nothing needs "delete and redo".
 
 ## An entity's card

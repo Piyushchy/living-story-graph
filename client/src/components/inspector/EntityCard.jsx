@@ -1,6 +1,7 @@
 import { factsOf, label, tagged } from '@core';
 import EntityEditor from '../EntityEditor.jsx';
 import StyleEditor from '../StyleEditor.jsx';
+import Value from './Value.jsx';
 
 // One entity: what the story says about it so far (facts, each with the chapter it was said in),
 // the lines it is in, and, tucked under "Edit details", its name, type, names and visibility.
@@ -27,12 +28,12 @@ export default function EntityCard({ entity, ctx, s, cursor, onClose }) {
 
       <div className="know" aria-label="What we know">
         <span className="lab">What we know</span>
-        {known.map((f) => <div key={f.id} className="fact"><b>{f.field.toLowerCase()}</b> {f.value} {said(f)}</div>)}
+        {known.map((f) => <div key={f.id} className="fact"><b>{f.field.toLowerCase()}</b> <Value value={f.value} /> {said(f)}</div>)}
         {!known.length && <p className="muted">Nothing yet. Click a line that says something about it, then ＋ Fact.</p>}
         {facts.length > known.length && (
           <details>
             <summary>History</summary>
-            {facts.filter((f) => !f.now).map((f) => <div key={f.id} className="fact muted"><b>{f.field.toLowerCase()}</b> {f.value} {said(f)}</div>)}
+            {facts.filter((f) => !f.now).map((f) => <div key={f.id} className="fact muted"><b>{f.field.toLowerCase()}</b> <Value value={f.value} /> {said(f)}</div>)}
           </details>
         )}
       </div>

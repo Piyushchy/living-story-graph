@@ -28,6 +28,10 @@
 .pickchip .how { font-size: 11px; padding: 0 7px; border-radius: 99px; border: 1px dashed var(--line); color: var(--muted, #9a9aa8); background: transparent; cursor: pointer; }
 .pickchip .how:hover { color: var(--accent); border-color: var(--accent); }
 .fact { padding: 2px 0; }
+.said { white-space: pre-wrap; }
+.weblink { color: var(--accent); word-break: break-all; }
+.composer > .tick { display: flex; align-items: flex-start; margin-top: 6px; }
+.composer > button { align-self: flex-start; margin-top: 8px; }
 .chipsrow { display: flex; flex-wrap: wrap; gap: 6px; }
 .found { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .sug { font-size: 12px; padding: 1px 8px; border-radius: 99px; border-style: dashed; }

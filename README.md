@@ -55,6 +55,7 @@ A first visit opens a blank chapter. A sample story is available with one click.
 ## FEATURES
 
 - Select text and say who or what it is; then add to that line a fact (age, eyes…), a place, a relationship or a status change. Everyone on a line is *appeared* or *mentioned*. Suggestions are guessed from the selected words and from known names and aliases.
+- A "Label: value" line (`Age: 23`) is offered as a fact about the person named just above it. Definitions and links can be added to anything, as facts, and the Details tile can swap places with the graph.
 - Facts are events: an age said in chapter 2 is recorded as chapter 2, and the entity card shows what is known so far with the chapter of each.
 - Create new entity types while linking (for example Alien, Spell or Faction) in addition to the built-in character, location, item and organisation. Each type has its own isolated style, and the field names it suggests for facts.
 - Give any entity several aliases, each valid from a chosen point in the story.
@@ -197,8 +198,8 @@ STATIC_DIR  (empty)   serve the built client from this directory
 ## TESTS
 
 ```
-npm test                                      94 core tests, 23 server tests; no database needed
-python3 e2e/<name>.py                         browser checks: layout, write, author, firstrun, scene, facts
+npm test                                      100 core tests, 23 server tests; no database needed
+python3 e2e/<name>.py                         browser checks: layout, write, author, firstrun, scene, facts, fields
 MONGO_URL=mongodb://localhost:27017 npm --prefix server test
                                               also runs the store tests against MongoDB
 ```

@@ -3,8 +3,8 @@ import { guess } from '@core';
 
 // Guess-then-confirm: from the selected words, offer ready-made links. One click makes one.
 // Anything it cannot tell is left to the manual kinds below.
-export default function Suggest({ quote, ctx, onCommit }) {
-  const g = useMemo(() => guess({ quote, entities: ctx.entities, aliases: ctx.aliases, types: ctx.types }), [quote, ctx.entities, ctx.aliases, ctx.types]);
+export default function Suggest({ quote, before, ctx, onCommit }) {
+  const g = useMemo(() => guess({ quote, before, entities: ctx.entities, aliases: ctx.aliases, types: ctx.types }), [quote, before, ctx.entities, ctx.aliases, ctx.types]);
   const nameOf = (r) => r.name ?? ctx.entities.find((e) => e.id === r.id)?.name;
   const pick = (r) => (r.id ? { id: r.id } : { new: { name: r.name, type: g.fresh.find((f) => f.name === r.name)?.type ?? 'character' } });
   const single = !g.chain && g.place; // with a whole setting, the setting option says where
@@ -23,6 +23,7 @@ export default function Suggest({ quote, ctx, onCommit }) {
   })();
 
   const options = [];
+  if (g.field && g.about) options.push([`${nameOf(g.about)}: ${g.field.field.toLowerCase()} = ${g.field.value}`, 'fact', { kind: 'entity', picks: [pick(g.about)], fact: g.field }]);
   if (setting) options.push(setting);
   if (g.relation) options.push([`${nameOf(g.relation.from)} → ${nameOf(g.relation.to)}, ${g.relation.tone}`, 'relation', { kind: 'relation', relation: { from: pick(g.relation.from), to: pick(g.relation.to), tone: g.relation.tone, label: '' } }]);
   if (g.status) options.push([`${nameOf(g.status.who)} is ${g.status.state}`, 'status', { kind: 'status', status: { entity: pick(g.status.who), state: g.status.state } }]);

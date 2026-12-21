@@ -19,7 +19,7 @@ export default function Inspector({ on, fresh, line, entityId, text, sel, ctx, s
     return (
       <div className="inspect">
         <Composer key={`${sel.chapter}:${fresh.start}`} sel={{ chapter: sel.chapter, ...fresh }} text={text} ctx={ctx} onCommit={onCommit} onCancel={onCancel} onNewType={s.newType}>
-          <Suggest quote={fresh.quote} ctx={ctx} onCommit={(d) => onCommit({ chapter: sel.chapter, start: fresh.start, quote: fresh.quote, ...d })} />
+          <Suggest quote={fresh.quote} before={text.slice(Math.max(0, fresh.start - 800), fresh.start)} ctx={ctx} onCommit={(d) => onCommit({ chapter: sel.chapter, start: fresh.start, quote: fresh.quote, ...d })} />
         </Composer>
       </div>
     );
