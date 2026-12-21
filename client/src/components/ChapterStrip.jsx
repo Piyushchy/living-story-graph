@@ -39,7 +39,7 @@ function Picker({ list, current, onPick, onClose }) {
   const to = Math.min(found.length, Math.floor(top / ROW) + ROWS + OVERSCAN);
 
   return (
-    <div className="picker" role="dialog" aria-label="Chapters">
+    <div className="chappick" role="dialog" aria-label="Chapters">
       <input autoFocus value={q} aria-label="Find chapter" placeholder="A number or part of a title…" role="combobox" aria-expanded="true" aria-controls="chapter-list"
         aria-activedescendant={found[active] ? `ch-${found[active].id}` : undefined}
         onChange={(e) => { setQ(e.target.value); setActive(0); box.current.scrollTop = 0; }}
