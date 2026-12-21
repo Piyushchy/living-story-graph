@@ -1,9 +1,30 @@
 import { newId } from './identity.js';
+import { fieldsOf } from './types.js';
+import { cmp } from './cursor.js';
 
 // Small pure edits the entity editor needs. Each takes the story and returns the next one,
 // plus (where it matters) the documents to write.
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+// Old entities kept fixed `attrs` ({ age: '12' }). Facts say where they were learned, so each attr
+// becomes a fact on the first line the entity is in. Safe to run again: a field that is already a fact
+// is skipped, and an entity in no line keeps its attrs.
+export function attrsToFacts({ entities, events, types }) {
+  const label = (type, key) => fieldsOf(types, type).find((f) => f.key === key)?.label ?? key;
+  const order = [...events].sort((a, b) => cmp(a.at, b.at));
+  const moved = new Map(); // event id -> emits to add
+  const left = entities.map((en) => {
+    const first = en.attrs && order.find((e) => (e.entities ?? []).includes(en.id));
+    if (!first) return en;
+    const have = new Set(events.flatMap((e) => (e.emits ?? []).filter((x) => x.kind === 'fact' && x.entity === en.id).map((x) => x.field.toLowerCase())));
+    const add = Object.entries(en.attrs).map(([k, v]) => ({ kind: 'fact', entity: en.id, field: label(en.type, k), value: v })).filter((x) => !have.has(x.field.toLowerCase()));
+    moved.set(first.id, [...(moved.get(first.id) ?? []), ...add]);
+    const { attrs: _gone, ...rest } = en;
+    return rest;
+  });
+  return { entities: left, events: events.map((e) => (moved.has(e.id) ? { ...e, emits: [...(e.emits ?? []), ...moved.get(e.id)] } : e)) };
+}
 
 // Add a field to a type's schema ("age", "personality"...). The key is made from the label
 // and kept unique across the type and everything it extends. Returns null for an empty label.
@@ -17,14 +38,6 @@ export function addField(types, typeId, label) {
   let key = base;
   for (let n = 2; taken.has(key); n++) key = `${base}-${n}`;
   return { ...t, fields: [...(t.fields ?? []), { key, label: name }] };
-}
-
-// An entity with one attribute set; an empty value removes it.
-export function setAttr(entity, key, value) {
-  const attrs = { ...entity.attrs };
-  if (value === '' || value == null) delete attrs[key]; else attrs[key] = value;
-  const { attrs: _old, ...rest } = entity;
-  return Object.keys(attrs).length ? { ...rest, attrs } : rest;
 }
 
 // An entity with or without the 'disposable' flag.

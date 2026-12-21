@@ -8,6 +8,7 @@ const LINES = {
   located: (e, n) => (e.place ? `${n(e.entity)} is at ${n(e.place)}` : `${n(e.entity)}: place unknown`),
   clone: (e, n) => `${n(e.child)} is a clone of ${n(e.of)}`,
   status: (e, n) => `${n(e.entity)}: ${set(e.set)}`,
+  fact: (e, n) => `${n(e.entity)}: ${e.field} = ${e.value}`,
   vis: (e, n) => `${n(e.entity)} visibility: ${e.vis}`,
 };
 

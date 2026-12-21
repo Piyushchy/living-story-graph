@@ -2,7 +2,7 @@ import './kinds/index.js';
 import { kind } from './kinds/registry.js';
 import { cmp } from './cursor.js';
 
-export const emptyState = () => ({ seen: {}, status: {}, relations: [], parentOf: {}, cloneOf: {}, locatedAt: {}, vis: {} });
+export const emptyState = () => ({ seen: {}, status: {}, relations: [], parentOf: {}, cloneOf: {}, locatedAt: {}, vis: {}, facts: {} });
 
 // The world as of `cursor`: apply every prepared event at or before it, in order.
 // `events` must come out of prepare() so they are already sorted.

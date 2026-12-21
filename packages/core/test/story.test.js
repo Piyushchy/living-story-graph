@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { prepare, fold, displayName, focusEvents, focusIds, focusTouched, buildGraph, setVis, listVis } from '../src/index.js';
+import { prepare, fold, displayName, focusEvents, focusIds, focusTouched, buildGraph, factsOf, factNames, setVis, listVis } from '../src/index.js';
 import { rawEvents, entities, aliases, types, chapter1 } from './helpers.js';
 
 const events = prepare(rawEvents);
@@ -86,4 +86,24 @@ test('manager: un-pin and pin change visibility from the cursor on', () => {
   assert.ok(!names(graphAt([1, 7], 'event', evs)).includes('earth'));
   const row = listVis(fold(evs, [1, 7]), entities, types).find((r) => r.id === 'earth');
   assert.equal(row.vis, 'auto');
+});
+
+test('facts are events: the value of a field is the latest one at or before the cursor, with history', () => {
+  const evs = prepare([
+    { id: 'f1', at: [1, 1], kind: 'custom', entities: ['lex'], emits: [{ kind: 'fact', entity: 'lex', field: 'age', value: '12' }] },
+    { id: 'f2', at: [3, 1], kind: 'custom', entities: ['lex'], emits: [{ kind: 'fact', entity: 'lex', field: 'Age', value: '13' }, { kind: 'fact', entity: 'lex', field: 'eyes', value: 'green' }] },
+  ]);
+  assert.equal(fold(evs, [1, 5]).facts.lex.age.value, '12');
+  assert.deepEqual(fold(evs, [3, 1]).facts.lex.age, { field: 'Age', value: '13', at: [3, 1] }); // same field in any case; the newest spelling shows
+  const at = (c) => factsOf(evs, 'lex', c).map((f) => `${f.field}=${f.value}${f.now ? '*' : ''}`);
+  assert.deepEqual(at([2, 1]), ['age=12*', 'Age=13', 'eyes=green']); // chapter 2: only the first is current
+  assert.deepEqual(at([3, 1]), ['age=12', 'Age=13*', 'eyes=green*']); // chapter 3: 13 replaces 12 (same field, any case)
+  assert.deepEqual(factsOf(evs, 'nobody', [3, 1]), []);
+});
+
+test('factNames: what the type lists plus what the story already used for that type', () => {
+  const evs = prepare([{ id: 'f', at: [1, 1], kind: 'custom', entities: ['lex'], emits: [{ kind: 'fact', entity: 'lex', field: 'eyes', value: 'green' }] }]);
+  const names = factNames(evs, [{ id: 'lex', type: 'character' }, { id: 'inn', type: 'location' }], types, 'character');
+  assert.deepEqual(names, ['Age', 'Gender', 'Personality', 'eyes']);
+  assert.deepEqual(factNames(evs, [{ id: 'lex', type: 'character' }], types, 'location'), []);
 });

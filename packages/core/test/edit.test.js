@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addField, setAttr, setDisposable, parsePos, label, addType, typeUsers } from '../src/index.js';
+import { addField, attrsToFacts, setDisposable, parsePos, label, addType, typeUsers } from '../src/index.js';
 import { types } from './helpers.js';
 
 test('parsePos reads what label() writes, and refuses the rest', () => {
@@ -22,11 +22,8 @@ test('addField: key from the label, unique across the extended chain, schema oth
   assert.equal(addField(types, 'nope', 'x'), null);
 });
 
-test('setAttr / setDisposable: set, replace, and remove cleanly', () => {
+test('setDisposable: add and remove the flag cleanly', () => {
   const e = { id: 'a', name: 'A', type: 'character' };
-  const a = setAttr(e, 'age', '12');
-  assert.deepEqual(a.attrs, { age: '12' });
-  assert.deepEqual(setAttr(a, 'age', ''), e); // last attr removed: no empty attrs object
   assert.deepEqual(setDisposable(e, true).flags, ['disposable']);
   assert.deepEqual(setDisposable(setDisposable(e, true), false), e);
   assert.deepEqual(setDisposable({ ...e, flags: ['x'] }, true).flags, ['x', 'disposable']);
@@ -48,4 +45,16 @@ test('typeUsers: entities of the type and types that extend it', () => {
   assert.deepEqual(typeUsers(t, [{ id: 'x', type: 'alien' }], 'alien'), ['x']);
   assert.deepEqual(typeUsers(t, [], 'character'), ['alien']);
   assert.deepEqual(typeUsers(t, [], 'item'), []);
+});
+
+test('attrsToFacts: an old attr becomes a fact on the first line the entity is in; running it twice changes nothing more', () => {
+  const entities = [{ id: 'a', type: 'character', name: 'A', attrs: { age: '12', eyes: 'green' } }, { id: 'b', type: 'character', name: 'B', attrs: { age: '9' } }];
+  const events = [{ id: 'late', at: [2, 1], entities: ['a'] }, { id: 'early', at: [1, 1], entities: ['a'], emits: [{ kind: 'located', entity: 'a', place: 'p' }] }];
+  const r = attrsToFacts({ entities, events, types: { general: { fields: [{ key: 'age', label: 'Age' }] }, character: { extends: 'general' } } });
+  assert.deepEqual(r.events.find((e) => e.id === 'early').emits.slice(1), [{ kind: 'fact', entity: 'a', field: 'Age', value: '12' }, { kind: 'fact', entity: 'a', field: 'eyes', value: 'green' }]);
+  assert.equal(r.events.find((e) => e.id === 'late').emits, undefined);
+  assert.equal(r.entities[0].attrs, undefined);
+  assert.deepEqual(r.entities[1].attrs, { age: '9' }); // in no line: nothing to attach to, nothing lost
+  const again = attrsToFacts({ ...r, entities: entities.slice(0, 1), types: {} }); // attrs still on the stored entity
+  assert.equal(again.events.find((e) => e.id === 'early').emits.length, 3);
 });

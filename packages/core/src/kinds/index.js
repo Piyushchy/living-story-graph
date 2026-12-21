@@ -40,6 +40,14 @@ register({
   apply: (s, e) => { s.status[e.entity] = { ...s.status[e.entity], ...e.set }; },
 });
 
+// fact: something learned about an entity at this point in the story (age 12, eyes green).
+// The latest value of a field wins (field names ignore case); earlier ones stay in the events as history.
+register({
+  name: 'fact',
+  refs: (e) => [e.entity],
+  apply: (s, e) => { (s.facts[e.entity] ??= {})[e.field.toLowerCase()] = { field: e.field, value: e.value, at: e.at }; },
+});
+
 // vis: visibility tag, 'pin' (always on graph) or 'auto' (only when relevant).
 register({ name: 'vis', refs: (e) => [e.entity], apply: (s, e) => { s.vis[e.entity] = e.vis; } });
 
