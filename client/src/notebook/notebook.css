@@ -1,0 +1,38 @@
+.book { overflow:auto; flex:1; padding:0 18px 20px; background:#1c1d24; container-type:inline-size }
+.book nav,.book footer,.book .evidence,.book article { display:flex; align-items:center; gap:10px; padding:10px 0 }
+.book nav { position:sticky; top:0; background:#1c1d24; z-index:1 }
+.book nav input { flex:1; padding:8px 12px }
+.book .evidence { padding:6px 0 14px; color:#c4c4d3 }
+.evidence strong,.book .chapterJump { white-space:nowrap; color:#b6abff }
+.evidence span { max-height:5em; overflow:auto; font:16px/1.5 Georgia,serif }
+.wire { display:flex; gap:18px; align-items:center; margin-bottom:7px }
+.wire label { position:relative; min-width:0; flex:1; background:#292a35; padding:8px; border-radius:8px; color:#cdc5ff; font-size:12px; border-top:2px solid currentColor }
+.wire label:nth-child(2) { color:#f6bf80 }
+.wire label:nth-child(3) { color:#84ddc3 }
+.wire label+label:before { content:''; position:absolute; width:18px; height:2px; top:58%; left:-18px; background:#74778d }
+.wire input { width:100%; display:block; margin-top:6px; padding:8px; font-size:14px; color:white }
+.wire select { background:transparent; padding:0; border:none; color:inherit; max-width:100% }
+.wire option { background:#292a35 }
+.book footer { flex-wrap:wrap }
+.book .saveNote { margin-left:auto; background:#b4a8ff; color:#171528; font-weight:650 }
+.book .historyTitle { letter-spacing:.1em; text-transform:uppercase; font-size:11px; margin:14px 0 6px; color:#afafc4 }
+.book article { align-items:baseline; border-top:1px solid #333540; overflow-wrap:anywhere }
+.book article button { background:none; padding:0; border:none; color:#c5bbff; text-align:left }
+.book article button:hover { text-decoration:underline }
+.book article p,.book small,.book>p { color:#b1b3c4; margin:4px 0; white-space:pre-wrap }
+@container (max-width:440px) { .wire { display:grid; gap:5px } .wire label+label:before { display:none } }
+.presets { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:5px 0 12px; font-size:12px; color:#bcbdd1 }
+.presets button { padding:3px 9px; background:transparent; border:1px solid #464857; border-radius:15px }
+.kindsGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(136px,1fr)); gap:9px }
+.kindsGrid button { display:grid; text-align:left; background:linear-gradient(125deg,color-mix(in srgb,var(--ink) 10%,#20212b),#23242c); padding:11px; gap:4px; border:1px solid #383945; border-radius:10px }
+.kindsGrid button:hover { border-color:var(--ink) }
+.kindsGrid i { color:var(--ink); font:20px/22px system-ui }
+.kindsGrid small { font-size:11px }
+.scene { display:grid; gap:10px; padding-top:10px }
+.scene label,.scene .pair,.scene .path { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.scene input { flex:1; padding:9px; min-width:100px }
+.scene .path input { width:145px }
+.scene .pair input:last-of-type { flex:2 }
+.backKind { color:#cabaff; background:none; padding-left:0 }
+.gaps { position:absolute; bottom:10px; left:10px; display:flex; flex-wrap:wrap; gap:5px; max-width:75% }
+.gaps button { background:#202e37; border:1px solid #397482; color:#95e3ec; font-size:12px }
