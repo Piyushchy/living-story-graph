@@ -11,14 +11,14 @@ const OVERSCAN = 3;
 // "12" finds 12, 120, 121...; anything else is part of a title.
 const matching = (list, q) => {
   const s = q.trim().toLowerCase();
-  return s ? list.filter((c) => String(c.no).startsWith(s) || chapterLabel(c).toLowerCase().includes(s)) : list;
+  return s ? list.filter((c) => String(c.no).startsWith(s) || chapterLabel(c).toLowerCase().includes(s)) : [];
 };
 
 // Search box + windowed list. Arrow keys move, Enter opens, Escape closes.
 function Picker({ list, current, onPick, onClose }) {
   const [q, setQ] = useState('');
   const found = useMemo(() => matching(list, q), [list, q]);
-  const [active, setActive] = useState(() => Math.max(0, list.findIndex((c) => c.no === current)));
+  const [active, setActive] = useState(0);
   const [top, setTop] = useState(0);
   const box = useRef(null);
 
@@ -55,7 +55,7 @@ function Picker({ list, current, onPick, onClose }) {
           ))}
         </div>
       </div>
-      <p className="muted">{found.length ? `${found.length} of ${list.length} chapters` : 'No chapter matches.'}</p>
+      <p className="muted">{!q.trim() ? 'Type a chapter number or title' : found.length ? `${found.length} of ${list.length} chapters` : 'No chapter matches.'}</p>
     </div>
   );
 }
