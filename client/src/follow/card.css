@@ -1,0 +1,17 @@
+.card {
+  --accent: var(--fill, var(--stroke, #a395ee));
+  padding: 13px 16px;
+  margin: 8px 0;
+  background: #191b25;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  font: 13px/1.5 system-ui;
+  color: #e8e8f2;
+}
+h3 { font-size: 16px; margin: 6px 0; }
+.status { color: var(--accent); font-weight: 650; }
+.source { color: #b6bbd2; font-size: 12px; }
+p { margin: 6px 0; }
+button { color: #c7c2ff; background: none; padding: 2px; border: none; cursor: pointer; text-decoration: underline; }
+details { margin-top: 6px; }
+summary { cursor: pointer; }

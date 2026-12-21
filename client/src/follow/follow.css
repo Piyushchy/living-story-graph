@@ -1,0 +1,28 @@
+.pinMenu input,.questFilter input {padding:8px; width:100%}
+.followTile {padding:8px 14px; overflow:auto; display:flex; flex-direction:column; gap:8px}
+.followTile>* {flex:none}
+.tileScope {contain:layout paint style; isolation:isolate; overflow:auto; overflow-wrap:anywhere}
+.tileCSS summary {cursor:pointer; color:#c7c4ed; font-size:12px}
+.tileCSS textarea,.tileCSS pre {width:100%; font:12px/1.55 monospace; background:#151620; color:#c2e7de; padding:10px; overflow:auto}
+.tileCSS label {display:block;margin:8px 0}
+.tileCSS[open] {order:-2}
+.questFilter {order:-1;display:flex;gap:8px}
+.addTile {background:#bfb6ff;color:#191731;font-weight:700;border:0}
+.pinMenu dialog {width:min(440px,94vw);max-height:80vh;background:#20232e;color:#eeeefa;border:1px solid #48495b;border-radius:14px;padding:20px;box-shadow:0 16px 60px #0008}
+.pinMenu dialog[open] {display:grid;gap:8px}
+.pinMenu dialog::backdrop {background:#090a13aa}
+.pinMenu dialog header,.kinds {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pinMenu dialog strong {font-size:18px}
+.pinMenu dialog b {margin-top:8px;color:#beb6ff}
+.pinMenu dialog>button {text-align:left;padding:10px;background:#303344}
+.kinds button {flex:1}
+.kinds button[aria-pressed=true] {background:#564ea6}
+.tilebar {min-height:34px;gap:6px}
+.tilebar>span:first-child {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tilebar>span:last-child {flex:none;align-items:center;white-space:nowrap;gap:3px}
+.tilebar button,.tilebar button.x {font-size:12px;color:#cbc9dd;padding:3px 6px}
+.tilebar button:first-child:not(.x) {color:#c8bfff;background:#333147}
+.detached {height:100%}
+.trackerStack {display:flex;flex-direction:column;overflow:auto;gap:5px;background:var(--line);scrollbar-gutter:stable}
+.trackerStack>.tile {flex:1 0 230px}
+.followTile {min-height:0}
