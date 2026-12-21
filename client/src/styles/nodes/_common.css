@@ -2,3 +2,6 @@
 .is-mentioned { --alpha: 0.55; }
 /* a small presence: on the graph only while the story is at it, drawn lighter with a broken ring */
 .is-disposable { --alpha: 0.8; --dash: 4 3; }
+/* Default identity treatments. Per-type state rules can override them. */
+[class*="t-"].is-unknown { --fill:#f9c777; --ring:#bb833d; --dash:4 2; }
+[class*="t-"].is-disposable { --fill:#b3b4c2; --ring:#76788c; --dash:3 3; }
