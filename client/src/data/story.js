@@ -8,16 +8,18 @@ import entities from '@data/entities.json';
 import aliases from '@data/aliases.json';
 import events from '@data/events.json';
 import ch1 from '@data/chapters/ch1.md?raw';
+import { attrsToFacts } from '@core';
 import { api } from './api.js';
 
 const KEY = 'lsg.story.v1';
 
 // Whatever shape a story arrives in -> one shape. The server also sends `chapters` (no -> text)
-// and `chapterTitles`; they are derived data, so they are dropped here.
+// and `chapterTitles`; they are derived data, so they are dropped here. Old fixed `attrs`
+// (age, gender…) become facts on the first line of the entity (see attrsToFacts).
 export function normalize(s) {
   const { chapters, chapterTitles, chapterList, ...rest } = s;
   const list = chapterList ?? Object.entries(chapters ?? {}).map(([no, text]) => ({ id: `c-${no}`, no: +no, title: chapterTitles?.[no] ?? `Chapter ${no}`, text }));
-  return { ...rest, chapterList: [...list].sort((a, b) => a.no - b.no) };
+  return { ...rest, ...attrsToFacts(rest), chapterList: [...list].sort((a, b) => a.no - b.no) };
 }
 
 export const chaptersOf = (story) => Object.fromEntries(story.chapterList.map((c) => [c.no, c.text]));
@@ -36,7 +38,7 @@ export const forgetStory = () => safe(() => localStorage.removeItem(KEY));
 
 export function loadStory() {
   const saved = safe(() => JSON.parse(localStorage.getItem(KEY) ?? 'null'), null);
-  return Array.isArray(saved?.events) && Array.isArray(saved?.chapterList) ? saved : blank();
+  return Array.isArray(saved?.events) && Array.isArray(saved?.chapterList) ? normalize(saved) : blank();
 }
 export const sampleStory = bundled;
 export const blankStory = blank;

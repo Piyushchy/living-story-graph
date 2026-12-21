@@ -41,7 +41,7 @@ with sync_playwright() as p:
     d = ta.input_value().index("door"); sel(d, d + 4)
     page.get_by_role("button", name="+ New type").click(); page.get_by_label("New type name").fill("Thing")
     page.get_by_role("button", name="Create type").click(); page.wait_for_timeout(300)
-    check("new type appears among the kinds without leaving the page", page.get_by_role("group", name="What is this?").get_by_role("button", name="Thing").count() == 1)
+    check("new type is what the next new thing is made as, without leaving the page", page.get_by_label("Type of the new entity").input_value() == "thing")
     # survives a reload (kept in this browser)
     page.reload(); page.wait_for_timeout(800)
     check("reload keeps the story", "Mira opened the door" in page.get_by_label("Chapter text").input_value())

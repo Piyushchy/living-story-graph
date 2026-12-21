@@ -25,6 +25,9 @@
 .opts .make { background: #1f1f28; padding-right: 6px; }
 .pickchip { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 3px 4px 3px 9px; border: 1px solid var(--line); border-radius: 99px; background: #26262f; }
 .pickchip select { padding: 1px 4px; font-size: 12px; }
+.pickchip .how { font-size: 11px; padding: 0 7px; border-radius: 99px; border: 1px dashed var(--line); color: var(--muted, #9a9aa8); background: transparent; cursor: pointer; }
+.pickchip .how:hover { color: var(--accent); border-color: var(--accent); }
+.fact { padding: 2px 0; }
 .chipsrow { display: flex; flex-wrap: wrap; gap: 6px; }
 .found { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .sug { font-size: 12px; padding: 1px 8px; border-radius: 99px; border-style: dashed; }

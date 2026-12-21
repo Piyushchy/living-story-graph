@@ -62,7 +62,7 @@ paste is one chapter. Line endings are normalised to `\n`.
 
 It always shows the thing you last touched:
 
-    select new words      "Looks like" suggestions, then the kinds to choose from
+    select new words      "Looks like" suggestions, then one question: who or what is it?
     caret in a linked line  that line's card
     click a node          that entity's card
     nothing               how to start; find an entity; visibility; look of kinds
@@ -82,21 +82,26 @@ Names and aliases the story already knows are recognised first.
 
 ## A linked line's card
 
-Everything attached to the line, editable in place: what happens, who and what is in
-it (add or remove), and what it says: places, relationships (tone and label) and status
-changes. Nothing needs "delete and redo".
+Everything attached to the line, editable in place: who and what is in it (add or
+remove; each one is **appeared** or **mentioned**, appeared by default, one click to
+switch), what it says (**＋ Fact**, **＋ Connect**, **＋ Status change**: facts, places,
+relationships with tone and label, status changes) and what happens. A line with one
+person in it needs no "who" when you add a fact. Nothing needs "delete and redo".
 
 ## An entity's card
 
-Name, kind, disposable, fields (and adding a field to the kind), aliases with their
-from/to positions, where it is now, its status, whether it is always on the graph or
-only when the story touches it, and every line it is in. The look of its kind is under
-**advanced**. Delete is two clicks and refused while lines still use it.
+**What we know**: each fact as of the story's position with the chapter it was said in
+("age 12 · ch 2", the chapter links to the line), earlier values under History. Then
+the lines it is in, appeared or mentioned in each. Under **Edit details**: name, kind,
+disposable, aliases with their from/to positions, whether it is always on the graph or
+only when the story touches it. The look of its kind is under **advanced**. Delete is
+two clicks and refused while lines still use it. Facts are not typed on this card: they
+are said by a line, so you click the line and use ＋ Fact there.
 
 ## A new kind from where you are reading
 
-In the composer, **+ New type** sits among the kinds: a name, what to base it on, a
-look. It is created and chosen at once. See lsg-style(5).
+In the composer, **+ New type** sits under the question: a name, what to base it on, a
+look. The next new thing you create there is made as that type. See lsg-style(5).
 
 # LINKING A LINE BY HAND
 
@@ -104,14 +109,14 @@ Select any words. The composer says `will be event 2.3`: events in a chapter run
 order their lines appear in the text, so a new one is slotted in where the line is and
 the ones after it shift by one (`slotFor`, `shiftFrom`). There is no manual ordering.
 
-    Character  Location  Item  Organization     one button per type
-    Event          what happens, who is in it, where
-    Relationship   from -> to, friendly / neutral / hostile, optional label
-    Status         something changes state (alive -> dead)
+    who or what is it?     an existing name or alias, or a new one of a chosen type
 
-Every choice makes **one host event** for the line (kind `custom`, the selected text
-as its `quote`). Anything derived is carried in the host's `emits` (a relation, a
-status, "inside", "located at"), as lsg-events(5) describes. No offsets are stored.
+That is the only question. Everything else (a fact, where, a relationship, a status
+change) is said afterwards on the line's card, each as an event on that line.
+
+Saying who makes **one host event** for the line (kind `custom`, the selected text
+as its `quote`). Anything derived is carried in the host's `emits` (a fact, a relation,
+a status, "inside", "located at"), as lsg-events(5) describes. No offsets are stored.
 
 Picking entities: type a name; existing entities matching the name or any alias are
 listed, with `Create "name" as <type>`. Entities may share a name; pick by id, see
@@ -162,7 +167,7 @@ works; it just does not remember.
     packages/core/src/slot.js       slotFor, shiftFrom
     packages/core/src/quote.js      quoteAt, mentionedIn
     packages/core/src/compose.js    addLink: story + draft -> story + put
-    packages/core/src/edit.js       addField, setAttr, setDisposable (pure)
+    packages/core/src/edit.js       attrsToFacts, setDisposable (pure)
     client/src/layout/              layout tree, Split, Tiles (generic)
     client/src/components/          Write, HighlightArea, ChapterStrip, Import,
                                     Composer, compose/*, inspector/*, Timeline

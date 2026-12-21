@@ -6,9 +6,9 @@ import { tagged } from '@core';
 // ctx = { entities, aliases, types, names }.  onPick({ id }) | onPick({ new: { name, type } })
 export const typeChoices = (types) => Object.keys(types).filter((t) => t !== 'general');
 
-export default function EntityPicker({ ctx, onPick, type, initial = '', placeholder = 'Type a name…', allowNew = true }) {
+export default function EntityPicker({ ctx, onPick, type, makeAs, initial = '', placeholder = 'Type a name…', allowNew = true }) {
   const [text, setText] = useState(initial);
-  const [newType, setNewType] = useState(type ?? 'character');
+  const [newType, setNewType] = useState(type ?? makeAs ?? 'character');
   const q = text.trim().toLowerCase();
   const hits = q
     ? ctx.entities

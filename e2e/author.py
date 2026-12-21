@@ -46,7 +46,7 @@ with sync_playwright() as p:
     k = v.index("Kitchen"); sel(k, k + 7)
     page.get_by_role("button", name="+ New type").click()
     page.get_by_label("New type name").fill("Alien"); page.get_by_role("button", name="Create type").click(); page.wait_for_timeout(300)
-    check("new type created from composer", page.get_by_role("group", name="What is this?").get_by_role("button", name="Alien").count() == 1)
+    check("new type is what the next new thing is made as", page.get_by_label("Type of the new entity").input_value() == "alien")
     check("no page errors", not errors, str(errors[:3]))
     b.close()
 print(f"{sum(results)}/{len(results)} passed"); sys.exit(0 if all(results) else 1)

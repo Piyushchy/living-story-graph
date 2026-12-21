@@ -50,6 +50,9 @@ A later explicit `seen` with `how: appeared` upgrades a mention.
               Not the same as parent: parent = place inside place,
               located = character or item in a place.
     status    { entity, set: { state, ... } }  alive -> dead, titles, ...
+    fact      { entity, field, value }   what the story says about someone: age, eyes, job.
+              The latest at or before the cursor wins per field (case-insensitive);
+              older ones stay, so the chapter each was learned in is on record.
     vis       { entity, vis: pin|auto }
     custom    plain story event
 
@@ -58,7 +61,7 @@ entities it touches (used for first-seen). Nothing else needs to change.
 
 # ENTITIES AND ALIASES
 
-    entities.json  { id, type, name, flags?: ["disposable"], attrs? }
+    entities.json  { id, type, name, flags?: ["disposable"] }
     aliases.json   { entity, text, from: [ch,n], to?: [ch,n] }
 
 An alias is the name shown while `from <= cursor <= to`; the latest match wins,
@@ -72,5 +75,7 @@ clone is just another entity with a `clone` event.
 
     types.json  { name, extends?, fields?, vis, state?, vars }
 
-`extends` inherits fields (character -> general: age, gender, personality).
+`extends` inherits fields (character -> general: age, gender, personality). Fields only
+suggest names when a fact is added; an entity has no fixed boxes. Old entities that
+still carry `attrs` are turned into facts on their first line when loaded (`attrsToFacts`).
 `vis` is the default visibility for the type; `state` the default status.

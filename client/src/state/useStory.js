@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { prepare, positions, stepEvent, stepChapter, fold, focusEvents, focusIds, focusTouched, buildGraph, setVis, listVis, foldAway, labels, addLink, moveChapter, removeChapter, eventsUsing, addField, newId, addType, typeUsers, reanchor } from '@core';
+import { prepare, positions, stepEvent, stepChapter, fold, focusEvents, focusIds, focusTouched, buildGraph, setVis, listVis, foldAway, labels, addLink, moveChapter, removeChapter, eventsUsing, newId, addType, typeUsers, reanchor } from '@core';
 import { loadStory, fetchStory, chaptersOf, keepStory, forgetStory, sampleStory, blankStory, hasSaved } from '../data/story.js';
 import { api, later, cancel, serial } from '../data/api.js';
 import { cssKey } from '../style/varsCss.js';
@@ -180,12 +180,6 @@ export function useStory() {
     commit({ ...story, events: story.events.map((e) => (e.id === id ? next : e)) });
     later(`event:${id}`, () => save('PUT', `/events/${encodeURIComponent(id)}`, next));
   };
-  const addTypeField = (typeId, label) => {
-    const t = addField(story.types, typeId, label);
-    if (!t) return;
-    commit({ ...story, types: { ...story.types, [typeId]: t } });
-    save('PUT', `/types/${typeId}`, t);
-  };
 
   // ---- the line inspector: change one event as a whole, create entities on the way ----
   const putEvent = (doc) => {
@@ -221,5 +215,5 @@ export function useStory() {
     return null;
   };
 
-  return { story, chapters, sync, saved, startOver, events, cursor, mode, setMode, step, go, expand, collapse, collapseAll, openCount: expanded.size, pin, setVar, addChapters, editChapter, moveChap, removeChap, link, unlink, editEntity, deleteEntity, putAlias, newAlias, removeAlias, editEvent, addTypeField, newType, removeType, putEvent, makeEntity, entityFor, ...view };
+  return { story, chapters, sync, saved, startOver, events, cursor, mode, setMode, step, go, expand, collapse, collapseAll, openCount: expanded.size, pin, setVar, addChapters, editChapter, moveChap, removeChap, link, unlink, editEntity, deleteEntity, putAlias, newAlias, removeAlias, editEvent, newType, removeType, putEvent, makeEntity, entityFor, ...view };
 }

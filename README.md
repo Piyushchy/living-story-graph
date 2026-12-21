@@ -54,8 +54,9 @@ A first visit opens a blank chapter. A sample story is available with one click.
 
 ## FEATURES
 
-- Select text to link it to an entity, event, relationship or status change. Suggestions are guessed from the selected words and from known names and aliases.
-- Create new entity types while linking (for example Alien, Spell or Faction) in addition to the built-in character, location, item and organisation. Each type has its own fields and its own isolated style.
+- Select text and say who or what it is; then add to that line a fact (age, eyes…), a place, a relationship or a status change. Everyone on a line is *appeared* or *mentioned*. Suggestions are guessed from the selected words and from known names and aliases.
+- Facts are events: an age said in chapter 2 is recorded as chapter 2, and the entity card shows what is known so far with the chapter of each.
+- Create new entity types while linking (for example Alien, Spell or Faction) in addition to the built-in character, location, item and organisation. Each type has its own isolated style, and the field names it suggests for facts.
 - Give any entity several aliases, each valid from a chosen point in the story.
 - Step event by event or chapter by chapter. Changing mode never moves the cursor.
 - Long location chains and groups of clones collapse, and can be expanded one link at a time. Entities can be pinned to remain on the graph.
@@ -196,8 +197,8 @@ STATIC_DIR  (empty)   serve the built client from this directory
 ## TESTS
 
 ```
-npm test                                      91 core tests, 23 server tests; no database needed
-python3 e2e/<name>.py                         browser checks: layout, write, author, firstrun, scene
+npm test                                      94 core tests, 23 server tests; no database needed
+python3 e2e/<name>.py                         browser checks: layout, write, author, firstrun, scene, facts
 MONGO_URL=mongodb://localhost:27017 npm --prefix server test
                                               also runs the store tests against MongoDB
 ```
