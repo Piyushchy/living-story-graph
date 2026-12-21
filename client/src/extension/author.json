@@ -1,0 +1,13 @@
+{
+  "view": "author",
+  "title": "Story notebook",
+  "fields": {
+    "character": ["Age","Gender","Personality","Role"],
+    "location": ["Description","Climate"],
+    "organization": ["Purpose","Founded"],
+    "item": ["Purpose","Condition"],
+    "term": ["Definition"]
+  },
+  "states": ["alive","dead","unconscious","missing"],
+  "unknownLabel": "Unidentified"
+}
