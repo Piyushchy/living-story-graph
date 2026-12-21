@@ -1,3 +1,4 @@
+import { seed } from './seed.js';
 import { forceSimulation, forceLink, forceManyBody, forceCollide, forceX, forceY } from 'd3-force';
 import { draw } from './draw.js';
 import { toWorld, hit } from './view.js';
@@ -9,8 +10,8 @@ const keyOf = (l) => `${l.a}|${l.b}|${l.kind}`;
 // Node positions live in the simulation, never in React state.
 export function createEngine(canvas, getHandlers) {
   const ctx = canvas.getContext('2d');
-  const view = { x: 0, y: 0, k: 1.3 };
-  const model = { nodes: [], links: [], dangling: [], marks: [], leaving: null, hasFocus: false, focusCount: 0 };
+  const view = { x: 0, y: 0, k: 1.08 };
+  const model = { background:getComputedStyle(canvas).getPropertyValue('--bg').trim(), nodes: [], links: [], dangling: [], marks: [], leaving: null, hasFocus: false, focusCount: 0 };
   let w = 0, h = 0, dpr = 1, hover = null, selected = null, drag = null, raf = 0, last = 0;
   canvas.lsg = { model, view }; // read-only peek for browser tests
 
@@ -19,17 +20,33 @@ export function createEngine(canvas, getHandlers) {
     draw(ctx, w, h, view, model, hover, selected);
   };
   const sim = forceSimulation(model.nodes)
-    .force('link', forceLink([]).id((d) => d.id).distance(110).strength(0.45))
+    .force('link', forceLink([]).id((d) => d.id).distance(133).strength(0.45))
     .force('charge', forceManyBody().strength(-300))
-    .force('collide', forceCollide().radius((d) => d.r + 18))
-    .force('x', forceX().strength(0.05))
-    .force('y', forceY().strength(0.05))
-    .on('tick', render);
+    .force('collide', forceCollide().radius((d) => d.r + (d.family ? 42 : 30)))
+    .force('x', forceX().strength(0.025))
+    .force('y', forceY().strength(0.095))
+    .on('tick', () => {
+      // Leave space for captions and the expansion button until the author pans or zooms.
+      if (w > 250 && h > 180 && !view.x && !view.y && !drag) {
+        const x = (w / 2 - 90) / view.k;
+        const y = (h / 2 - 78) / view.k;
+        for (const node of model.nodes) {
+          node.x = Math.max(-x, Math.min(x, node.x));
+          node.y = Math.max(-y, Math.min(y, node.y));
+        }
+      }
+      render();
+    });
 
   // animation loop: runs only while something is still moving
-  const active = () => new Set([hover, selected].filter(Boolean));
+  const active = () => {
+    const ids=new Set([hover,selected].filter(Boolean));
+    const family=model.nodes.find(n => n.id===selected)?.family;
+    if (family) for (const n of model.nodes) if (n.family===family) ids.add(n.id);
+    return ids;
+  };
   function loop(now) {
-    const moving = step(model, Math.min(0.05, (now - last) / 1000), active(), reduced());
+    const moving = step(model, Math.max(0, Math.min(0.05, (now - last) / 1000)), active(), reduced());
     render();
     raf = moving ? requestAnimationFrame(loop) : 0;
   }
@@ -43,10 +60,16 @@ export function createEngine(canvas, getHandlers) {
     const snap = reduced();
     const old = new Map(model.nodes.map((n) => [n.id, n]));
     const oldLinks = model.links;
-    const partner = (id) => g.edges.map((e) => (e.a === id ? e.b : e.b === id ? e.a : null)).find((o) => o && old.has(o));
+    const start = old.size ? null : seed(g.nodes,g.edges);
+    const partner = new Map();
+    for (const {a,b} of g.edges) {
+      if (old.has(a)) partner.set(b,old.get(a));
+      if (old.has(b)) partner.set(a,old.get(b));
+    }
     const nodes = g.nodes.map((n) => {
       const prev = old.get(n.id) ?? (() => {
-        const near = old.get(partner(n.id)); // a new node starts next to a neighbour and grows out of it
+        if (start) return {...start.get(n.id),life:snap ? 1 : 0};
+        const near = partner.get(n.id); // a new node starts next to a neighbour and grows out of it
         return { x: (near?.x ?? 0) + (Math.random() - 0.5) * 80, y: (near?.y ?? 0) + (Math.random() - 0.5) * 80, life: snap ? 1 : 0 };
       })();
       return Object.assign(prev, n, { under: g.under[n.id] });
@@ -59,14 +82,15 @@ export function createEngine(canvas, getHandlers) {
       return { ...e, source: e.a, target: e.b, life: p ? p.life : snap ? 1 : 0, fade: p?.fade };
     });
     model.dangling = g.dangling.map((d) => ({ node: byId.get(d.child), hidden: d.hidden })).filter((d) => d.node);
-    model.focusCount = nodes.filter((n) => n.focused).length;
+    model.focusCount = nodes.filter((n) => n.current).length;
+    model.quest = model.links.some(l => l.quest);
     model.hasFocus = model.focusCount > 0;
 
     // what disappeared fades out where it was, instead of vanishing
     const gone = [...old.values()].filter((n) => !byId.has(n.id));
     model.leaving = null;
     if (!snap && gone.length) {
-      const ghosts = new Map(gone.map((n) => [n.id, { ...n, focused: false, loose: false, under: [], dim: 1 }]));
+      const ghosts = new Map(gone.map((n) => [n.id, { ...n, focused: false, current:false, loose: false, under: [], dim: 1 }]));
       const pick = (id) => ghosts.get(id) ?? byId.get(id);
       model.leaving = {
         t: 0,
@@ -146,6 +170,7 @@ export function createEngine(canvas, getHandlers) {
     h = r.height;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
+    sim.alpha(0.35).restart();
     render();
   });
   ro.observe(canvas);
