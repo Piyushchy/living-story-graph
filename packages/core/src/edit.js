@@ -5,8 +5,6 @@ import { cmp } from './cursor.js';
 // Small pure edits the entity editor needs. Each takes the story and returns the next one,
 // plus (where it matters) the documents to write.
 
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-
 // Old entities kept fixed `attrs` ({ age: '12' }). Facts say where they were learned, so each attr
 // becomes a fact on the first line the entity is in. Safe to run again: a field that is already a fact
 // is skipped, and an entity in no line keeps its attrs.
@@ -24,20 +22,6 @@ export function attrsToFacts({ entities, events, types }) {
     return rest;
   });
   return { entities: left, events: events.map((e) => (moved.has(e.id) ? { ...e, emits: [...(e.emits ?? []), ...moved.get(e.id)] } : e)) };
-}
-
-// Add a field to a type's schema ("age", "personality"...). The key is made from the label
-// and kept unique across the type and everything it extends. Returns null for an empty label.
-export function addField(types, typeId, label) {
-  const t = types[typeId];
-  const name = label.trim();
-  if (!t || !name) return null;
-  const taken = new Set();
-  for (let id = typeId, i = 0; id && types[id] && i < 8; id = types[id].extends, i++) (types[id].fields ?? []).forEach((f) => taken.add(f.key));
-  const base = slug(name) || 'field';
-  let key = base;
-  for (let n = 2; taken.has(key); n++) key = `${base}-${n}`;
-  return { ...t, fields: [...(t.fields ?? []), { key, label: name }] };
 }
 
 // An entity with or without the 'disposable' flag.

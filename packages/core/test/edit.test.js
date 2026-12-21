@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addField, attrsToFacts, setDisposable, parsePos, label, addType, typeUsers } from '../src/index.js';
+import { attrsToFacts, setDisposable, parsePos, label, addType, typeUsers } from '../src/index.js';
 import { types } from './helpers.js';
 
 test('parsePos reads what label() writes, and refuses the rest', () => {
@@ -10,16 +10,6 @@ test('parsePos reads what label() writes, and refuses the rest', () => {
   assert.equal(parsePos('abc'), null);
   assert.equal(parsePos('1'), null);
   assert.deepEqual(parsePos(label([4, 2])), [4, 2]);
-});
-
-test('addField: key from the label, unique across the extended chain, schema otherwise untouched', () => {
-  const t = addField(types, 'character', 'Height (cm)');
-  assert.deepEqual(t.fields.at(-1), { key: 'height-cm', label: 'Height (cm)' });
-  assert.equal(types.character.fields, undefined); // input not mutated
-  const dup = addField(types, 'character', 'Age'); // "age" already exists on general
-  assert.equal(dup.fields.at(-1).key, 'age-2');
-  assert.equal(addField(types, 'character', '  '), null);
-  assert.equal(addField(types, 'nope', 'x'), null);
 });
 
 test('setDisposable: add and remove the flag cleanly', () => {
