@@ -163,3 +163,8 @@ test('mentionedIn: whole words by name or alias, any case', () => {
   assert.deepEqual(mentionedIn({ text: 'The tall man smiled.', entities, aliases }), ['lex']);
   assert.deepEqual(mentionedIn({ text: 'Alexander', entities, aliases }), []);
 });
+
+test('a draft with a fact records it on the line, about the first pick', () => {
+  const r = link({ kind: 'entity', picks: [{ id: 'lex' }], fact: { field: 'Age', value: '23' } });
+  assert.deepEqual(r.event.emits, [{ kind: 'fact', entity: 'lex', field: 'Age', value: '23' }]);
+});

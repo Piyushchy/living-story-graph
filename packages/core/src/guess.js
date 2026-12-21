@@ -1,4 +1,5 @@
-import { mentionedIn } from './quote.js';
+import { mentionedIn, lastMentioned } from './quote.js';
+import { fieldOf } from './field.js';
 
 // Guessing what a selected line is about, so the author confirms instead of filling in forms.
 // Plain heuristics, English only, deliberately conservative: a wrong guess costs one click to ignore.
@@ -21,6 +22,14 @@ const PLACE = /\b(in|at|inside|into|to|from|near|outside)\s+(the\s+|a\s+|an\s+)?
 // "In a small room, in the center of a star, in a system of little renown, ..." is a run of "in X," phrases,
 // small to large. Needs two or more joined by commas; a lone "in bed" is not a setting.
 const IN = /\b(?:in|inside)\s+(?:the\s+|a\s+|an\s+)?([a-z][a-z' -]{1,40}?)(?=[.,;:!?])/gi;
+
+// A new name's type from its last word ("Midnight Inn" is a place), when the story has that type.
+const KIND = [
+  ['location', /\b(inn|hall|room|city|town|village|kingdom|castle|forest|house|temple|mountain|river|lake|tower|palace|street|market|island|cave|garden|road|bridge)$/i],
+  ['organization', /\b(company|guild|sect|clan|order|council|army|church|academy|league|court|union|corporation)$/i],
+  ['item', /\b(panel|sword|ring|book|stone|key|potion|card|scroll|pill|amulet|crown|letter|staff|blade|map|box|cup)$/i],
+];
+const typeFor = (name, types) => KIND.find(([t, re]) => types[t] && re.test(name))?.[0] ?? (types.character ? 'character' : Object.keys(types)[0]);
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -55,9 +64,15 @@ function names(quote, known) {
 
 // -> { known: ids already in the story that the line mentions,
 //      fresh: [{ name, type }] new names it seems to introduce (in text order),
-//      place: { id } | { name } | null, chain: [{ id } | { name, disposable }] | null (a setting, small to large), status: { state, who } | null, relation: { tone, from, to } | null }
+//      place: { id } | { name } | null, chain: [{ id } | { name, disposable }] | null (a setting, small to large), status: { state, who } | null, relation: { tone, from, to } | null,
+//      field: { field, value } | null ("Age: 23"), about: { id } | null (the entity named last in `before`, the text just above the line) }
 // `who`, `from`, `to` are { id } or { name } in the order they appear.
-export function guess({ quote, entities, aliases = [], types = {} }) {
+export function guess({ quote, entities, aliases = [], types = {}, before = '' }) {
+  const field = fieldOf(quote, { entities, aliases });
+  if (field) { // "Age: 23" says something about someone; it names no one new
+    const about = lastMentioned({ text: before, entities, aliases });
+    return { known: [], chain: null, fresh: [], place: null, status: null, relation: null, order: [], field, about: about && { id: about } };
+  }
   const knownIds = mentionedIn({ text: quote, entities, aliases });
   const known = knownIds.map((id) => entities.find((e) => e.id === id));
   const isPlace = (e) => e.type === 'location';
@@ -76,7 +91,7 @@ export function guess({ quote, entities, aliases = [], types = {} }) {
   const placed = new Set([place, ...(chain ?? [])].filter((p) => p?.name).map((p) => p.name.toLowerCase()));
   const fresh = names(quote, known.map((e) => e.name))
     .filter((n) => !placed.has(n.name.toLowerCase()))
-    .map((n) => ({ name: n.name, type: types.character ? 'character' : Object.keys(types)[0], at: n.at }));
+    .map((n) => ({ name: n.name, type: typeFor(n.name, types), at: n.at }));
 
   // who is in the line, in the order they appear in the text
   const order = [
@@ -88,5 +103,5 @@ export function guess({ quote, entities, aliases = [], types = {} }) {
   const status = st && order.length ? { state: st[1], who: order[0] } : null;
   const tn = TONE.map(([re, tone]) => [re.exec(quote), tone]).find(([m]) => m);
   const relation = tn && order.length >= 2 ? { tone: tn[1], from: order[0], to: order[1] } : null;
-  return { known: knownIds, chain, fresh: fresh.map(({ name, type }) => ({ name, type })), place, status, relation, order };
+  return { known: knownIds, chain, fresh: fresh.map(({ name, type }) => ({ name, type })), place, status, relation, order, field: null, about: null };
 }

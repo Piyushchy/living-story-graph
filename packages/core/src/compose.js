@@ -7,7 +7,8 @@ import { pipeEmit } from './connect.js';
 // ('appeared' | 'mentioned') for when it is first seen here.
 //
 // draft = { kind: 'entity'|'event'|'relation'|'status', chapter, start, quote, text?,
-//           picks, pipes?, place?, parent?, expand?, alias?, relation?: {from,to,tone,label}, status?: {entity,state} }
+//           picks, pipes?, place?, parent?, expand?, alias?, relation?: {from,to,tone,label}, status?: {entity,state},
+//           fact?: {field,value} (said about the first pick) }
 // `pipes` are joins between picks ({ from, pipe: 'in'|tone, to }, see connect.js); the same pick object
 // is one entity wherever it appears. `place` and `parent` are shorthands for the common pipes.
 
@@ -37,6 +38,7 @@ function pipesOf(d, typeOf) {
 function emitsFor(d, pipes, id, typeOf) {
   const out = pipes.map((p) => pipeEmit({ ...p, from: id(p.from), to: id(p.to) }, () => typeOf(p.from)));
   if (d.kind === 'status') out.push({ kind: 'status', entity: id(d.status.entity), set: { state: d.status.state } });
+  if (d.fact) out.push({ kind: 'fact', entity: id(d.picks[0]), field: d.fact.field, value: d.fact.value });
   return out;
 }
 

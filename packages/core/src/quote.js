@@ -20,11 +20,21 @@ export function quoteAt(text, start, end) {
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// Every place `name` occurs in `text` as a whole word, any case: [index, ...].
+const wordAt = (text, name) => (name.trim().length > 1
+  ? [...text.matchAll(new RegExp(`(?<![\\p{L}\\p{N}])${esc(name.trim())}(?![\\p{L}\\p{N}])`, 'giu'))].map((m) => m.index)
+  : []);
+const namesOf = (e, aliases) => [e.name, ...aliases.filter((a) => a.entity === e.id).map((a) => a.text)];
+
 // Ids of the entities whose name or an alias appears in `text` (whole words, any case).
 // Powers "found in the text" suggestions. Equal names return all candidates: the caller disambiguates.
 export function mentionedIn({ text, entities, aliases = [] }) {
-  const hit = (name) => name.trim().length > 1 && new RegExp(`(^|[^\\p{L}\\p{N}])${esc(name.trim())}($|[^\\p{L}\\p{N}])`, 'iu').test(text);
-  return entities
-    .filter((e) => hit(e.name) || aliases.some((a) => a.entity === e.id && hit(a.text)))
-    .map((e) => e.id);
+  return entities.filter((e) => namesOf(e, aliases).some((n) => wordAt(text, n).length)).map((e) => e.id);
+}
+
+// The entity named last in `text` (whom a "Label: value" line just below it is about), or null.
+export function lastMentioned({ text, entities, aliases = [] }) {
+  const at = (e) => Math.max(-1, ...namesOf(e, aliases).flatMap((n) => wordAt(text, n)));
+  const best = entities.map((e) => [e.id, at(e)]).filter(([, i]) => i >= 0).sort((a, b) => b[1] - a[1])[0];
+  return best?.[0] ?? null;
 }
