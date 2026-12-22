@@ -24,14 +24,15 @@ export function createEngine(canvas, getHandlers) {
     .force('collide', forceCollide().radius((d) => d.r + 18))
     .force('x', forceX().strength(0.05))
     .force('y', forceY().strength(0.05))
-    .on('tick', render);
+    .on('tick', () => kick());
 
-  // animation loop: runs only while something is still moving
+  // The one place the canvas is drawn: once per animation frame, and only while something is
+  // still moving (an animation, the layout settling, a drag). Everything else just calls kick().
   const active = () => new Set([hover, selected].filter(Boolean));
   function loop(now) {
     const moving = step(model, Math.min(0.05, (now - last) / 1000), active(), reduced());
     render();
-    raf = moving ? requestAnimationFrame(loop) : 0;
+    raf = moving || sim.alpha() >= sim.alphaMin() ? requestAnimationFrame(loop) : 0;
   }
   const kick = () => {
     if (raf) return;
@@ -117,7 +118,7 @@ export function createEngine(canvas, getHandlers) {
     } else if (!drag.node && !drag.mark) {
       view.x = drag.v0.x + sx - drag.sx;
       view.y = drag.v0.y + sy - drag.sy;
-      render();
+      kick();
     }
   };
   canvas.onpointerup = () => {
@@ -136,7 +137,7 @@ export function createEngine(canvas, getHandlers) {
     view.k = Math.min(3, Math.max(0.3, view.k * Math.exp(-ev.deltaY * 0.001)));
     view.x = sx - w / 2 - p.x * view.k;
     view.y = sy - h / 2 - p.y * view.k;
-    render();
+    kick();
   };
 
   const ro = new ResizeObserver(() => {
