@@ -1,4 +1,5 @@
 import { shapePath } from './shapes.js';
+import { inView } from './view.js';
 
 const num = (v, d) => (v !== '' && Number.isFinite(Number(v)) ? Number(v) : d);
 export const ease = (t) => 1 - (1 - t) ** 3; // ease-out cubic
@@ -108,16 +109,22 @@ export function draw(ctx, w, h, view, model, hover, selected) {
     out.links.forEach((e) => drawEdge(ctx, model, e, 1 - out.t, new Set()));
     out.nodes.forEach((n) => drawNode(ctx, n, 1 - out.t, null));
   }
-  model.links.forEach((e) => drawEdge(ctx, model, e, ease(Math.min(e.source.life, e.target.life, e.life)), active));
-  model.nodes.forEach((n) => drawNode(ctx, n, ease(n.life), selected));
+  const seen = inView(view, w, h); // what is off screen is not drawn
+  const onScreen = (n) => seen(n.x - n.r, n.y - n.r, n.x + n.r, n.y + n.r);
+  model.links.forEach((e) => {
+    const { source: s, target: t } = e;
+    if (seen(Math.min(s.x, t.x), Math.min(s.y, t.y), Math.max(s.x, t.x), Math.max(s.y, t.y)))
+      drawEdge(ctx, model, e, ease(Math.min(s.life, t.life, e.life)), active);
+  });
+  model.nodes.forEach((n) => onScreen(n) && drawNode(ctx, n, ease(n.life), selected));
 
   // marks go last so they sit on top of everything
-  model.nodes.forEach((n) => {
+  model.nodes.filter(onScreen).forEach((n) => {
     const a = ease(n.life);
     if (n.under?.length) mark(ctx, model, n.x + n.r + 4, n.y - n.r - 4, `+${n.under.length}`, n.under, 'expand', a);
     if (n.loose) mark(ctx, model, n.x - n.r - 4, n.y - n.r - 4, '−', [n.id], 'collapse', a);
   });
-  model.dangling.forEach(({ node, hidden }) =>
+  model.dangling.filter(({ node }) => onScreen(node)).forEach(({ node, hidden }) =>
     mark(ctx, model, node.x, node.y - node.r - 18, `⋯${hidden.length}`, hidden, 'expand', ease(node.life)));
   ctx.restore();
 }
