@@ -82,7 +82,11 @@ export function createEngine(canvas, getHandlers) {
     const act = active();
     nodes.forEach((n) => { n.dim ??= dimTarget(model, n, act); });
     model.links.forEach((l) => { l.fade ??= fadeTarget(model, l, act); });
-    sim.alpha(0.7).restart();
+    // The layout only needs to move when something was added or removed. A step that just changes
+    // who is highlighted or how things look keeps the picture where it is.
+    const sameShape = gone.length === 0 && nodes.length === old.size && model.links.length === oldLinks.length &&
+      model.links.every((l) => before.has(keyOf(l)));
+    if (!sameShape) sim.alpha(0.7).restart();
     kick();
   }
 
